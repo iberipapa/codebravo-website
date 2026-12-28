@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { site } from '@/content/site';
 import { organizationLd, websiteLd } from '@/lib/jsonld';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
@@ -34,8 +34,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a1220' },
+    { media: '(prefers-color-scheme: light)', color: '#fbfdfc' },
+    { media: '(prefers-color-scheme: dark)', color: '#050c09' },
   ],
 };
 

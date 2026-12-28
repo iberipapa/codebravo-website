@@ -63,17 +63,25 @@ export async function POST(req: Request) {
   if (!apiKey || !to || !from) return json({ error: 'Unavailable' }, 503);
 
   const l = parsed.data;
+  const label = {
+    signup: 'Free plan sign-up (needs review)',
+    demo: 'Demo request',
+    sales: 'Sales enquiry',
+  }[l.intent];
   const lines = [
+    `Type: ${label}`,
     `Name: ${l.name}`,
     `Email: ${l.email}`,
+    `Phone: ${l.phone || 'n/a'}`,
     `Organisation: ${l.organisation}`,
+    `State: ${l.location}`,
     `Sector: ${l.sector}`,
     `Team size: ${l.members}`,
-    `Plan: ${l.plan ?? 'n/a'}`,
+    `Requested plan: ${l.plan ?? 'n/a'}`,
+    `Requested modules: ${l.modules.join(', ') || 'n/a'}`,
     '',
     l.message,
   ].join('\n');
-
   const id = crypto.randomUUID();
   try {
     const res = await fetch('https://api.resend.com/emails', {
@@ -83,7 +91,7 @@ export async function POST(req: Request) {
         from,
         to: [to],
         reply_to: l.email,
-        subject: `Demo request: ${l.organisation}`.slice(0, 150),
+        subject: `${label}: ${l.organisation}`.slice(0, 150),
         text: lines,
       }),
       signal: AbortSignal.timeout(5000),

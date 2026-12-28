@@ -2,6 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET, POST } from '@/app/api/lead/route';
 
 const valid = {
+  intent: 'signup',
+  phone: '+2348031234567',
+  location: 'Lagos',
   name: 'Ada Obi',
   email: 'ada@example.org',
   organisation: 'Example Agency',

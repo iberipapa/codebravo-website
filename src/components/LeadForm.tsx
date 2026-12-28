@@ -1,24 +1,70 @@
 'use client';
 
 import { useState } from 'react';
-import { leadSchema, sectorOptions } from '@/lib/lead-schema';
 import { site } from '@/content/site';
+import { states } from '@/content/nigeria';
+import {
+  allModules,
+  freeModules,
+  leadSchema,
+  memberBands,
+  sectorOptions,
+  type Intent,
+} from '@/lib/lead-schema';
 
 type Status = 'idle' | 'sending' | 'ok' | 'error' | 'unavailable';
 
-const field = 'mt-1 w-full rounded-lg border border-line bg-bg px-3 py-3 text-base';
+const field = 'mt-1 w-full rounded-xl border border-line bg-bg px-3.5 py-3 text-base';
+const moduleLabel: Record<string, string> = {
+  activities: 'Activities',
+  members: 'Members',
+  equipment: 'Equipment',
+  hazmat: 'HazMat',
+  k9: 'K9',
+  lost_person: 'Lost Person',
+  flood: 'Flood Response',
+};
 
-export function LeadForm({ plan }: { plan?: string }) {
+const copy: Record<Intent, { submit: string; sending: string; done: string }> = {
+  signup: {
+    submit: 'Submit sign-up for review',
+    sending: 'Submitting…',
+    done: 'Thank you. Your sign-up is in the review queue. A person will review it and email you, either to ask for more information or to send your onboarding invitation. Free access is not active until that review is complete.',
+  },
+  demo: {
+    submit: 'Request a demo',
+    sending: 'Sending…',
+    done: 'Thank you. We will reply by email to arrange your guided demo.',
+  },
+  sales: {
+    submit: 'Talk to sales',
+    sending: 'Sending…',
+    done: 'Thank you. Our team will contact you to scope a custom plan.',
+  },
+};
+
+export function LeadForm({ intent }: { intent: Intent }) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const modules = intent === 'signup' ? freeModules : allModules;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const raw = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<
-      string,
-      string
-    >;
-    if (!raw.plan) delete raw.plan;
+    const fd = new FormData(e.currentTarget);
+    const raw = {
+      intent,
+      name: String(fd.get('name') ?? ''),
+      email: String(fd.get('email') ?? ''),
+      phone: String(fd.get('phone') ?? ''),
+      organisation: String(fd.get('organisation') ?? ''),
+      location: String(fd.get('location') ?? ''),
+      sector: String(fd.get('sector') ?? ''),
+      members: String(fd.get('members') ?? ''),
+      modules: fd.getAll('modules').map(String),
+      plan: intent === 'signup' ? 'FREE' : intent === 'sales' ? 'CUSTOM' : 'PREMIUM',
+      message: String(fd.get('message') ?? ''),
+      website: String(fd.get('website') ?? ''),
+    };
     const parsed = leadSchema.safeParse(raw);
     if (!parsed.success) {
       const next: Record<string, string> = {};
@@ -42,8 +88,8 @@ export function LeadForm({ plan }: { plan?: string }) {
 
   if (status === 'ok') {
     return (
-      <p role="status" className="card font-semibold text-ok">
-        Thank you. We will reply by email within two working days.
+      <p role="status" className="card !border-ok font-medium">
+        {copy[intent].done}
       </p>
     );
   }
@@ -60,52 +106,97 @@ export function LeadForm({ plan }: { plan?: string }) {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="card space-y-4" aria-label="Request a demo">
-      <input type="hidden" name="plan" value={plan ?? ''} />
-      <div>
-        <label htmlFor="name" className="font-medium">
-          Full name
-        </label>
-        <input
-          id="name"
-          name="name"
-          autoComplete="name"
-          required
-          className={field}
-          {...a11y('name')}
-        />
-        {err('name')}
-      </div>
-      <div>
-        <label htmlFor="email" className="font-medium">
-          Work email
-        </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          className={field}
-          {...a11y('email')}
-        />
-        {err('email')}
-      </div>
-      <div>
-        <label htmlFor="organisation" className="font-medium">
-          Organisation
-        </label>
-        <input
-          id="organisation"
-          name="organisation"
-          autoComplete="organization"
-          required
-          className={field}
-          {...a11y('organisation')}
-        />
-        {err('organisation')}
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="card space-y-4"
+      aria-label={copy[intent].submit}
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="name" className="font-medium">
+            Full name
+          </label>
+          <input
+            id="name"
+            name="name"
+            autoComplete="name"
+            required
+            className={field}
+            {...a11y('name')}
+          />
+          {err('name')}
+        </div>
+        <div>
+          <label htmlFor="email" className="font-medium">
+            Work email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            className={field}
+            {...a11y('email')}
+          />
+          {err('email')}
+        </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="phone" className="font-medium">
+            Phone {intent !== 'signup' && <span className="text-muted">(optional)</span>}
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            placeholder="+234 803 123 4567"
+            autoComplete="tel"
+            className={field}
+            {...a11y('phone')}
+          />
+          {err('phone')}
+        </div>
+        <div>
+          <label htmlFor="organisation" className="font-medium">
+            Organisation
+          </label>
+          <input
+            id="organisation"
+            name="organisation"
+            autoComplete="organization"
+            required
+            className={field}
+            {...a11y('organisation')}
+          />
+          {err('organisation')}
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div>
+          <label htmlFor="location" className="font-medium">
+            State
+          </label>
+          <select
+            id="location"
+            name="location"
+            required
+            defaultValue=""
+            className={field}
+            {...a11y('location')}
+          >
+            <option value="" disabled>
+              Select
+            </option>
+            {states.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+          {err('location')}
+        </div>
         <div>
           <label htmlFor="sector" className="font-medium">
             Sector
@@ -142,16 +233,42 @@ export function LeadForm({ plan }: { plan?: string }) {
             <option value="" disabled>
               Select
             </option>
-            {['1-10', '11-100', '101-500', '500+'].map((s) => (
+            {memberBands.map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
           {err('members')}
         </div>
       </div>
+      <fieldset>
+        <legend className="font-medium">Modules you need</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {modules.map((m) => (
+            <label
+              key={m}
+              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-3.5 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand-soft"
+            >
+              <input
+                type="checkbox"
+                name="modules"
+                value={m}
+                defaultChecked={intent === 'signup'}
+                className="accent-[var(--brand)]"
+              />
+              {moduleLabel[m]}
+            </label>
+          ))}
+        </div>
+        {intent === 'signup' && (
+          <p className="mt-2 text-xs text-muted">
+            The Free plan covers activities, members and equipment. Specialist modules need Premium.
+          </p>
+        )}
+      </fieldset>
       <div>
         <label htmlFor="message" className="font-medium">
-          Message <span className="text-muted">(optional)</span>
+          {intent === 'signup' ? 'Tell us about your unit' : 'Message'}{' '}
+          <span className="text-muted">(optional)</span>
         </label>
         <textarea id="message" name="message" rows={4} maxLength={1000} className={field} />
       </div>
@@ -163,7 +280,7 @@ export function LeadForm({ plan }: { plan?: string }) {
         </label>
       </div>
       <button type="submit" className="btn btn-primary w-full" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : 'Request a demo'}
+        {status === 'sending' ? copy[intent].sending : copy[intent].submit}
       </button>
       <div aria-live="polite">
         {status === 'error' && (
@@ -180,8 +297,8 @@ export function LeadForm({ plan }: { plan?: string }) {
         )}
       </div>
       <p className="text-xs text-muted">
-        We use your details only to reply to this request and do not store them on this website. See
-        the{' '}
+        We use your details only to review and reply to this request and do not store them on this
+        website. See the{' '}
         <a href="/privacy" className="underline">
           privacy notice
         </a>

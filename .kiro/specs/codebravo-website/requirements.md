@@ -6,7 +6,7 @@ The CodeBravo.ng marketing website (domain: `codebravo.ng`) presents the CodeBra
 
 The website explains the offering clearly and briefly, shows how to get started, gives an animated overview demo of the features, lists pricing, and converts visitors into prospects. It is a separate repository from the platform backend (`code-bravo-be`) and the application frontend (`fe-code-bravo`). It is hosted on the free Vercel plan.
 
-Source of offering facts: the platform README, `docs/openapi.yaml`, `docs/INTEGRATIONS.md` and the seed plans (FREE ₦0, PREMIUM ₦150,000/month, CUSTOM ₦2,400,000/year).
+Source of offering facts: the platform README, `docs/openapi.yaml`, `docs/INTEGRATIONS.md` and the seed plans (FREE ₦0, PREMIUM ₦150,000/month, CUSTOM unpublished).
 
 ## Glossary
 
@@ -77,7 +77,7 @@ Source of offering facts: the platform README, `docs/openapi.yaml`, `docs/INTEGR
 
 #### Acceptance Criteria
 
-1. THE Website SHALL show plans FREE (₦0, up to 10 members, 1 team, 1 site), PREMIUM (₦150,000 per month, up to 100 members, 10 teams, 20 sites, all specialist modules) and CUSTOM (from ₦2,400,000 per year, unlimited, contact sales).
+1. THE Website SHALL show plans FREE (₦0, up to 10 members, 1 team, 1 site), PREMIUM (₦150,000 per month, up to 100 members, 10 teams, 20 sites, all specialist modules) and CUSTOM (unlimited, contact sales). THE Website SHALL NOT publish any price or price range for CUSTOM.
 2. THE Website SHALL provide a plan comparison table that is a semantic HTML table on all viewports, scrollable horizontally on narrow screens.
 3. THE pricing data SHALL be defined once in a typed data module and reused by the UI, JSON-LD and the `llms.txt` file.
 
@@ -158,3 +158,25 @@ Source of offering facts: the platform README, `docs/openapi.yaml`, `docs/INTEGR
 2. THE Website SHALL prefer static generation; the only serverless function SHALL be the Lead_Form endpoint.
 3. THE repository SHALL provide a README with local development, environment variables, DNS records for `codebravo.ng`, and deployment steps.
 4. THE CI SHALL run lint, typecheck, unit tests and build on every pull request.
+
+### Requirement 12: Nigerian Identity and Visual Quality
+
+**User Story:** As a Nigerian buyer, I want the site to feel local and professional.
+
+#### Acceptance Criteria
+
+1. THE Website SHALL use the Nigerian flag green (#008751) and white as its brand palette, the Nigerian flag as an inline SVG, a green-white-green stripe in header and footer, and render the naira sign (₦) correctly in all fonts.
+2. THE Website SHALL use a dark hero with grid and glow effects, glass cards, bento layouts and consistent motion, in both colour themes.
+3. THE Website SHALL base demo animations, charts and sample responses on the platform's seed data and real response shapes (dashboard metrics, analytics, report queue, idempotent retry, tenant isolation, error envelope, four-gate error codes).
+4. THE Website SHALL show the mobile menu button only below the large breakpoint.
+
+### Requirement 13: Free Plan Access
+
+**User Story:** As the business, I want every Free sign-up reviewed by a person before provisioning.
+
+#### Acceptance Criteria
+
+1. THE Free plan CTA SHALL lead to a sign-up form, not a demo request, and SHALL state that access is reviewed and provisioned by a person.
+2. THE sign-up form SHALL collect name, email, phone, organisation, state, sector, team size and requested modules, mirroring the platform's prospect record.
+3. THE Website SHALL show the prospect lifecycle (new, under review, awaiting information, validated, onboarding, converted, with rejected and cancelled outcomes).
+4. THE Lead endpoint SHALL label submissions as sign-up, demo or sales so staff can triage them.

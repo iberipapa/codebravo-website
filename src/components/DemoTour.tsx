@@ -1,107 +1,248 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { demoCosts, demoEquipment, demoMembers, demoSteps } from '@/content/demo-sample';
 import { formatNgn } from '@/content/plans';
+import { attendees, equipment, incidents } from '@/content/seed';
 
-const STEP_MS = 3500;
+const STEP_MS = 4200;
+const incident = incidents[0] as (typeof incidents)[number];
 
-function Scene({ id }: { id: (typeof demoSteps)[number]['id'] }) {
+const steps = [
+  {
+    id: 'incident',
+    title: 'Incident logged',
+    caption:
+      'A reference, severity, location and status are created the moment the alert comes in.',
+  },
+  {
+    id: 'callout',
+    title: 'Team called out',
+    caption: 'The on-call team is alerted on the channels each member uses.',
+  },
+  {
+    id: 'attendance',
+    title: 'Attendance confirmed',
+    caption: 'Each responder moves from requested to attending to attended.',
+  },
+  {
+    id: 'equipment',
+    title: 'Equipment assigned',
+    caption: 'Only serviceable kit is offered. Items under repair are kept out.',
+  },
+  {
+    id: 'clock',
+    title: 'Response clock',
+    caption: 'Alert to on-scene time is captured for your response analytics.',
+  },
+  {
+    id: 'cost',
+    title: 'Cost recorded',
+    caption: 'Hours multiplied by rate give a cost per responder and a total.',
+  },
+  {
+    id: 'report',
+    title: 'Closed and reported',
+    caption: 'Close the incident and queue a report. Heavy work runs in the background.',
+  },
+] as const;
+
+type StepId = (typeof steps)[number]['id'];
+
+function useTicks(count: number, ms: number) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (n >= count) return;
+    const t = setTimeout(() => setN((v) => v + 1), ms);
+    return () => clearTimeout(t);
+  }, [n, count, ms]);
+  return n;
+}
+
+function Chip({
+  children,
+  tone = 'muted',
+}: {
+  children: React.ReactNode;
+  tone?: 'muted' | 'ok' | 'brand' | 'warn' | 'danger';
+}) {
+  const map = {
+    muted: 'border-line text-muted',
+    ok: 'border-ok text-ok',
+    brand: 'border-brand text-brand',
+    warn: 'border-warn text-warn',
+    danger: 'border-danger text-danger',
+  } as const;
+  return (
+    <span className={`rounded-full border px-2 py-0.5 text-[11px] font-bold ${map[tone]}`}>
+      {children}
+    </span>
+  );
+}
+
+function Attendance() {
+  const tick = useTicks(2, 1100);
+  const label = ['REQUESTED', 'ATTENDING', 'ATTENDED'] as const;
+  const tone = ['muted', 'brand', 'ok'] as const;
+  return (
+    <ul className="space-y-2">
+      {attendees.map((a) => {
+        const s = tick;
+        return (
+          <li
+            key={a.name}
+            className="scene-item card !rounded-xl !bg-bg !p-3 flex items-center justify-between text-sm"
+          >
+            <span>
+              <span className="font-semibold">{a.name}</span>{' '}
+              <span className="text-muted">· {a.role}</span>
+            </span>
+            <Chip tone={tone[s] ?? 'muted'}>{label[s]}</Chip>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Scene({ id }: { id: StepId }) {
   switch (id) {
     case 'incident':
       return (
-        <div className="scene-item card !bg-bg">
-          <p className="text-xs font-semibold uppercase tracking-wide text-danger">
-            Incident · High severity
-          </p>
-          <p className="mt-1 text-lg font-bold">Building collapse, Alausa, Ikeja</p>
-          <p className="text-sm text-muted">Reported 09:42 · Commander: Chinedu O.</p>
+        <div className="scene-item card !rounded-xl !bg-bg">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-xs text-muted">{incident.ref}</span>
+            <span className="flex gap-1.5">
+              <Chip tone="warn">{incident.severity}</Chip>
+              <Chip tone="brand">OPEN</Chip>
+            </span>
+          </div>
+          <p className="mt-2 text-lg font-bold">{incident.title}</p>
+          <p className="text-sm text-muted">Bourdillon Road · Alerted {incident.alerted}</p>
         </div>
       );
-    case 'notify':
-      return (
-        <ul className="space-y-2">
-          {[
-            'SMS sent to Alpha Response (12)',
-            'WhatsApp sent to team leads (3)',
-            'Email sent to duty officer (1)',
-          ].map((t) => (
-            <li key={t} className="scene-item card !bg-bg !py-3 text-sm">
-              <span className="mr-2 text-ok" aria-hidden="true">
-                ●
-              </span>
-              {t}
-            </li>
-          ))}
-        </ul>
-      );
-    case 'availability':
-      return (
-        <ul className="grid gap-2 sm:grid-cols-2">
-          {demoMembers.map((m) => (
-            <li key={m.name} className="scene-item card !bg-bg !py-3 text-sm">
-              <p className="font-semibold">{m.name}</p>
-              <p className="text-muted">
-                {m.role} ·{' '}
-                <span className={m.ok ? 'text-ok' : 'text-warn'}>
-                  {m.ok ? 'Confirmed' : 'Unavailable'}
-                </span>
-              </p>
-            </li>
-          ))}
-        </ul>
-      );
-    case 'equipment':
-      return (
-        <ul className="space-y-2">
-          {demoEquipment.map((e) => (
-            <li
-              key={e.name}
-              className="scene-item card !bg-bg flex items-center justify-between !py-3 text-sm"
-            >
-              <span className="font-semibold">{e.name}</span>
-              <span className={e.status === 'Assigned' ? 'text-brand' : 'text-muted'}>
-                {e.status}
-              </span>
-            </li>
-          ))}
-        </ul>
-      );
-    case 'cost': {
-      const total = demoCosts.reduce((s, c) => s + c.value, 0);
+    case 'callout':
       return (
         <div className="space-y-2">
-          {demoCosts.map((c) => (
-            <div key={c.label} className="scene-item">
+          <p className="scene-item text-sm font-semibold">{incident.team} on-call roster</p>
+          {[
+            ['SMS', 'Twilio or Sinch'],
+            ['WhatsApp', 'Twilio, Wati or Klaviyo'],
+            ['Email', 'Postmark or SendGrid'],
+          ].map(([c, p]) => (
+            <div
+              key={c}
+              className="scene-item card !rounded-xl !bg-bg !p-3 flex items-center justify-between text-sm"
+            >
+              <span className="font-semibold">{c}</span>
+              <span className="text-xs text-muted">{p}</span>
+              <Chip tone="ok">QUEUED</Chip>
+            </div>
+          ))}
+        </div>
+      );
+    case 'attendance':
+      return <Attendance />;
+    case 'equipment':
+      return (
+        <ul className="space-y-1.5">
+          {equipment.map((e, i) => {
+            const assigned = i < 2;
+            const repair = e.status === 'UNDER_REPAIR';
+            return (
+              <li
+                key={e.serial}
+                className={`scene-item flex items-center justify-between rounded-xl border p-2.5 text-sm ${repair ? 'border-warn/60 opacity-70' : 'border-line bg-bg'}`}
+              >
+                <span>
+                  {e.name} <span className="font-mono text-[11px] text-muted">{e.serial}</span>
+                </span>
+                <Chip tone={repair ? 'warn' : assigned ? 'brand' : 'muted'}>
+                  {repair ? 'UNDER REPAIR' : assigned ? 'ASSIGNED' : 'AVAILABLE'}
+                </Chip>
+              </li>
+            );
+          })}
+        </ul>
+      );
+    case 'clock':
+      return (
+        <div className="scene-item card !rounded-xl !bg-bg">
+          <div className="flex justify-between text-sm">
+            <span>
+              Alerted <strong>{incident.alerted}</strong>
+            </span>
+            <span>
+              On scene <strong>{incident.onScene}</strong>
+            </span>
+          </div>
+          <div className="mt-3 h-2.5 rounded-full bg-surface-2" aria-hidden="true">
+            <div
+              className="chart-bar-x h-2.5 rounded-full bg-brand"
+              style={{ width: '100%', animation: 'growx 1.6s ease both' }}
+            />
+          </div>
+          <p className="mt-3 text-2xl font-extrabold">{incident.responseMinutes} minutes</p>
+          <p className="text-xs text-muted">
+            Across the three sample incidents, response was 30, 35 and 30 minutes.
+          </p>
+        </div>
+      );
+    case 'cost': {
+      const total = attendees.reduce((s, a) => s + a.cost, 0);
+      return (
+        <div className="space-y-2">
+          {attendees.map((a) => (
+            <div key={a.name} className="scene-item">
               <div className="flex justify-between text-sm">
-                <span>{c.label}</span>
-                <span className="font-semibold">{formatNgn(c.value)}</span>
+                <span>
+                  {a.name.split(' ')[0]}{' '}
+                  <span className="text-muted">
+                    {a.hours}h × {formatNgn(a.rate)}
+                  </span>
+                </span>
+                <span className="font-semibold tabular-nums">{formatNgn(a.cost)}</span>
               </div>
               <div className="mt-1 h-2 rounded-full bg-surface-2" aria-hidden="true">
                 <div
                   className="chart-bar-x h-2 rounded-full bg-brand"
-                  style={{ width: `${(c.value / total) * 100}%` }}
+                  style={{ width: `${(a.cost / 25000) * 100}%`, animation: 'growx 1.2s ease both' }}
                 />
               </div>
             </div>
           ))}
-          <p className="scene-item pt-2 text-right text-sm font-bold">Total {formatNgn(total)}</p>
+          <p className="scene-item pt-1 text-right text-lg font-extrabold tabular-nums">
+            Total {formatNgn(total)}
+          </p>
         </div>
       );
     }
     case 'report':
-      return (
-        <div className="scene-item card !bg-bg">
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">Report ready</p>
-          <p className="mt-1 font-bold">After-action report: Alausa building collapse</p>
-          <ul className="mt-2 list-inside list-disc text-sm text-muted">
-            <li>Timeline of alerts and confirmations</li>
-            <li>Equipment used and condition</li>
-            <li>Attendance and cost summary</li>
-          </ul>
-        </div>
-      );
+      return <Report />;
   }
+}
+
+function Report() {
+  const tick = useTicks(2, 1300);
+  const state = ['queued', 'processing', 'completed'][tick] ?? 'completed';
+  return (
+    <div className="scene-item card !rounded-xl !bg-bg">
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-xs text-muted">POST /reports → 202</span>
+        <Chip tone="ok">{incident.ref} CLOSED</Chip>
+      </div>
+      <p className="mt-2 font-bold">After-action report · cost-trends · XLSX</p>
+      <div className="mt-3 flex items-center gap-2 text-sm">
+        {['queued', 'processing', 'completed'].map((s) => (
+          <span
+            key={s}
+            className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${s === state ? 'border-brand bg-brand text-brand-fg' : 'border-line text-muted'}`}
+          >
+            {s}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function DemoTour() {
@@ -111,7 +252,7 @@ export function DemoTour() {
   const [visible, setVisible] = useState(false);
   const [hover, setHover] = useState(false);
   const root = useRef<HTMLElement>(null);
-  const last = demoSteps.length - 1;
+  const last = steps.length - 1;
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -145,13 +286,13 @@ export function DemoTour() {
   }, [running, step, last]);
 
   const go = useCallback((n: number) => setStep(Math.max(0, Math.min(last, n))), [last]);
-  const current = demoSteps[step] ?? (demoSteps[0] as (typeof demoSteps)[number]);
+  const current = steps[step] ?? steps[0];
 
   return (
     <section
       ref={root}
       aria-roledescription="carousel"
-      aria-label="Product demo tour"
+      aria-label="Incident lifecycle demo"
       className="card !p-0 overflow-hidden"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -170,25 +311,25 @@ export function DemoTour() {
         )}
       </div>
 
-      <div className="grid gap-6 p-5 md:grid-cols-[1fr_1.3fr] md:p-8">
+      <div className="grid gap-6 p-5 md:grid-cols-[1fr_1.25fr] md:p-8">
         <div>
-          <p className="text-sm font-semibold text-brand">
-            Step {step + 1} of {demoSteps.length}
+          <p className="eyebrow">
+            Step {step + 1} of {steps.length}
           </p>
-          <h3 className="mt-1 text-2xl font-bold">{current.title}</h3>
+          <h3 className="mt-2 text-2xl font-bold">{current.title}</h3>
           <p className="mt-2 text-muted" aria-live="polite">
             {current.caption}
           </p>
           <ol className="mt-5 hidden gap-1 md:grid" aria-label="Steps">
-            {demoSteps.map((s, i) => (
+            {steps.map((s, i) => (
               <li key={s.id}>
                 <button
                   type="button"
                   onClick={() => go(i)}
                   aria-current={i === step ? 'step' : undefined}
-                  className={`w-full rounded-lg px-3 py-2 text-left text-sm ${
+                  className={`w-full rounded-xl px-3 py-2 text-left text-sm ${
                     i === step
-                      ? 'bg-brand text-brand-fg font-semibold'
+                      ? 'bg-brand font-semibold text-brand-fg'
                       : 'text-muted hover:bg-surface-2'
                   }`}
                 >
@@ -198,8 +339,10 @@ export function DemoTour() {
             ))}
           </ol>
         </div>
-        <div className="min-h-64 rounded-2xl border border-line bg-surface-2 p-4">
-          <p className="mb-3 text-xs text-muted">Sample data. No live system is used.</p>
+        <div className="min-h-72 rounded-2xl border border-line bg-surface-2/60 p-4">
+          <p className="mb-3 text-xs text-muted">
+            Sample data from the demo organisation. No live system is used.
+          </p>
           <div key={current.id}>
             <Scene id={current.id} />
           </div>
@@ -226,7 +369,7 @@ export function DemoTour() {
           </button>
         </div>
         <div className="flex items-center gap-1 md:hidden" aria-hidden="true">
-          {demoSteps.map((s, i) => (
+          {steps.map((s, i) => (
             <span
               key={s.id}
               className={`size-2 rounded-full ${i === step ? 'bg-brand' : 'bg-line'}`}

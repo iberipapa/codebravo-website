@@ -32,19 +32,23 @@ export const softwareLd = () => ({
   offers: plans.map((p) => ({
     '@type': 'Offer',
     name: p.name,
-    price: p.priceNgn,
-    priceCurrency: 'NGN',
     description: p.summary,
     url: `${site.url}/pricing`,
-    priceSpecification: {
-      '@type': 'UnitPriceSpecification',
-      price: p.priceNgn,
-      priceCurrency: 'NGN',
-      unitCode: p.period === 'MONTH' ? 'MON' : 'ANN',
-    },
+    // Custom plans are quoted individually, so no price is published.
+    ...(p.priceNgn === null
+      ? {}
+      : {
+          price: p.priceNgn,
+          priceCurrency: 'NGN',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: p.priceNgn,
+            priceCurrency: 'NGN',
+            unitCode: 'MON',
+          },
+        }),
   })),
 });
-
 export const faqLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

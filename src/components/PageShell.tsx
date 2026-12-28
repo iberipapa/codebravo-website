@@ -1,39 +1,61 @@
+import { Flag } from '@/components/Flag';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbLd } from '@/lib/jsonld';
 import { findPage } from '@/lib/pages';
 
-/** Standard page wrapper: one H1, intro, breadcrumb JSON-LD. */
+/** Standard page wrapper: dark header band with one H1, then content and breadcrumb JSON-LD. */
 export function PageShell({
   path,
   title,
   intro,
+  eyebrow,
   children,
   extraLd,
+  actions,
 }: {
   path: string;
   title: string;
   intro: string;
+  eyebrow?: string;
   children: React.ReactNode;
   extraLd?: object[];
+  actions?: React.ReactNode;
 }) {
   if (!findPage(path)) throw new Error(`Unknown page ${path}`);
   return (
     <>
-      <header className="container-x pt-12 md:pt-16">
-        <h1 className="h-display max-w-3xl">{title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted">{intro}</p>
+      <header className="hero-dark grid-bg">
+        <div className="container-x py-14 md:py-20">
+          <p className="eyebrow">
+            <Flag width={18} /> {eyebrow ?? 'CodeBravo.ng'}
+          </p>
+          <h1 className="h-display mt-4 max-w-4xl !text-[clamp(2rem,1.2rem+3.6vw,3.75rem)]">
+            {title}
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-muted">{intro}</p>
+          {actions && <div className="mt-7 flex flex-wrap gap-3">{actions}</div>}
+        </div>
       </header>
-      <div className="container-x mt-10 space-y-16">{children}</div>
+      <div className="container-x mt-14 space-y-20">{children}</div>
       <JsonLd data={[breadcrumbLd(path), ...(extraLd ?? [])]} />
     </>
   );
 }
 
-export function SectionHead({ title, intro }: { title: string; intro?: string }) {
+export function SectionHead({
+  title,
+  intro,
+  eyebrow,
+}: {
+  title: string;
+  intro?: string;
+  eyebrow?: string;
+}) {
   return (
-    <div className="mb-6 max-w-2xl">
+    <div className="mb-8 max-w-2xl">
+      {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
       <h2 className="h-section">{title}</h2>
-      {intro && <p className="mt-2 text-muted">{intro}</p>}
+      {intro && <p className="mt-3 text-lg text-muted">{intro}</p>}
     </div>
   );
 }

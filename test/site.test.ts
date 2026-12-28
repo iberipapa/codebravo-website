@@ -43,9 +43,11 @@ describe('pages and SEO', () => {
 
 describe('structured data', () => {
   it('uses plan prices from the single data module', () => {
-    const offers = softwareLd().offers;
-    expect(offers.map((o) => o.price)).toEqual(plans.map((p) => p.priceNgn));
-    expect(offers.every((o) => o.priceCurrency === 'NGN')).toBe(true);
+    const offers = softwareLd().offers as { price?: number; priceCurrency?: string }[];
+    expect(offers.map((o) => o.price ?? null)).toEqual(plans.map((p) => p.priceNgn));
+    expect(
+      offers.filter((o) => o.price !== undefined).every((o) => o.priceCurrency === 'NGN'),
+    ).toBe(true);
   });
   it('lists every FAQ', () => {
     expect(faqLd().mainEntity).toHaveLength(faqs.length);
@@ -56,13 +58,39 @@ describe('structured data', () => {
     expect(by.FREE?.limits).toEqual({ members: 10, teams: 1, sites: 1 });
     expect(by.PREMIUM?.priceNgn).toBe(150000);
     expect(by.PREMIUM?.limits).toEqual({ members: 100, teams: 10, sites: 20 });
-    expect(by.CUSTOM?.priceNgn).toBe(2400000);
+    expect(by.CUSTOM?.priceNgn).toBeNull();
+    expect(by.CUSTOM?.limits).toEqual({ members: null, teams: null, sites: null });
+  });
+});
+
+const pageOf = (path: string) => {
+  const p = pages.find((x) => x.path === path);
+  if (!p) throw new Error(path);
+  return p;
+};
+
+describe('no custom price anywhere', () => {
+  it('never publishes a number for the custom plan', () => {
+    const text = pages.map((p) => pageMarkdown(p)).join('\n');
+    expect(text).not.toMatch(/2,400,000|2400000/);
+    expect(text).toContain('Custom pricing');
+  });
+  it('renders the naira sign', () => {
+    expect(pageMarkdown(pageOf('/pricing'))).toContain('\u20A6150,000');
+  });
+  it('describes free access as reviewed by a person', () => {
+    const signup = pageMarkdown(pageOf('/signup'));
+    expect(signup).toMatch(/person/i);
+    expect(signup).toMatch(/not self-serve/i);
   });
 });
 
 describe('leadSchema', () => {
   const valid = {
+    intent: 'signup',
     name: 'Ada Obi',
+    phone: '+2348031234567',
+    location: 'Lagos',
     email: 'ada@example.org',
     organisation: 'Example Agency',
     sector: 'Emergency services',
@@ -73,6 +101,10 @@ describe('leadSchema', () => {
     expect(leadSchema.safeParse({ ...valid, email: 'nope' }).success).toBe(false);
     expect(leadSchema.safeParse({ ...valid, extra: 1 }).success).toBe(false);
     expect(leadSchema.safeParse({ ...valid, website: 'spam' }).success).toBe(false);
+  });
+  it('requires a phone number for free sign-ups only', () => {
+    expect(leadSchema.safeParse({ ...valid, phone: '' }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...valid, intent: 'demo', phone: '' }).success).toBe(true);
   });
   it('strips line breaks to block header injection', () => {
     const r = leadSchema.parse({ ...valid, name: 'Ada\r\nBcc: x@y.z' });

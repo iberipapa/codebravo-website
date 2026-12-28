@@ -6,10 +6,12 @@ Spec: [`.kiro/specs/codebravo-website`](.kiro/specs/codebravo-website) (requirem
 
 ## What is in the site
 
-- Home, features, specialist modules, six sector pages, how it works, pricing, security, FAQ, contact, privacy and terms.
+- Home, features, four module pages, six sector pages, how it works, demo, pricing, free sign-up, contact, integrations, security, FAQ, privacy and terms.
+- Nigerian identity: flag-green palette, flag marks, tricolour stripe, naira pricing, Nigerian states and languages. Demo data comes from the platform's demo seed.
+- Free plan is sign-up then human review (prospect lifecycle: new, under review, validated, onboarding, live). Premium is a demo request, Custom is a sales enquiry.
 - Animated incident demo tour, four-gate access explorer, SVG charts and architecture diagram. Motion respects `prefers-reduced-motion`.
 - Machine-readable output from the same content modules: JSON-LD, `sitemap.xml`, `robots.txt`, `/llms.txt`, `/llms-full.txt`, and a Markdown twin of every page (for example `/pricing.md`).
-- One serverless function: `POST /api/lead` (demo request form).
+- One serverless function: `POST /api/lead` (sign-up, demo and sales forms, distinguished by an intent field).
 
 ## Develop
 

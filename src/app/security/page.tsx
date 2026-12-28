@@ -1,5 +1,7 @@
+import { ApiTheater } from '@/components/ApiTheater';
 import { CtaBand } from '@/components/Blocks';
-import { FourGateExplorer } from '@/components/FourGateExplorer';
+import { GatePipeline } from '@/components/GatePipeline';
+import { SupportJourney } from '@/components/Journeys';
 import { PageShell, SectionHead } from '@/components/PageShell';
 import { metaFor } from '@/lib/metadata';
 
@@ -20,12 +22,21 @@ const items = [
   ],
   [
     'Signed-in access only',
-    'Sign-in uses Auth0 and signed tokens. Requests that change data support idempotency keys.',
+    'Sign-in uses Auth0 and signed tokens, with separate audiences for staff and customers.',
+  ],
+  [
+    'Safe retries',
+    'Writes accept an idempotency key. The same key within 24 hours returns the saved response instead of a duplicate.',
+  ],
+  [
+    'Verified background jobs',
+    'Queue callbacks are checked against a signing key before any job runs.',
   ],
   [
     'Four-gate checks',
     'Specialist features need the module, a feature flag, your entitlement and your permission.',
   ],
+  ['Traceable errors', 'Every error includes a code, a message and a request ID.'],
 ];
 
 export default function Page() {
@@ -33,23 +44,35 @@ export default function Page() {
     <>
       <PageShell
         path="/security"
-        title="Security"
-        intro="Operational data is sensitive. These controls protect it by default."
+        eyebrow="Security"
+        title="Operational data is sensitive. We protect it by default."
+        intro="Isolation, approval, audit and recovery are built into how the platform works, not added on top."
       >
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {items.map(([t, d]) => (
-            <li key={t} className="card reveal">
-              <h2 className="text-lg font-bold">{t}</h2>
-              <p className="mt-1 text-muted">{d}</p>
+            <li key={t} className="card card-hover reveal">
+              <h2 className="font-bold">{t}</h2>
+              <p className="mt-2 text-sm text-muted">{d}</p>
             </li>
           ))}
         </ul>
         <section>
           <SectionHead
+            title="See it in action"
+            intro="Real response shapes for isolation, retries and errors."
+          />
+          <ApiTheater />
+        </section>
+        <section>
+          <SectionHead
             title="Try the four-gate model"
             intro="Access is granted only when every gate passes."
           />
-          <FourGateExplorer />
+          <GatePipeline />
+        </section>
+        <section>
+          <SectionHead title="Support access you control" />
+          <SupportJourney />
         </section>
         <p className="text-muted">
           Found a vulnerability? See our{' '}

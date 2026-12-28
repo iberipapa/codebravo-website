@@ -51,4 +51,7 @@
   - Typecheck, lint, tests, production build; check JS budget and head tags on every route
   - _Requirements: 7.5, 10.3_
 
-- [x] 13. Commit and push to `iberipapa/codebravo-website`
+- [x] 13. Redesign: Nigerian palette and flag, seed-based animations, richer content, sign-up flow, module pages, integrations page
+  - _Requirements: 12, 13_
+
+- [x] 14. Commit and push to `iberipapa/codebravo-website`

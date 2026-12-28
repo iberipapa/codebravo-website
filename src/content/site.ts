@@ -16,6 +16,5 @@ export const nav: NavItem[] = [
   { href: '/modules', label: 'Modules' },
   { href: '/solutions/emergency-services', label: 'Solutions' },
   { href: '/how-it-works', label: 'How it works' },
-  { href: '/demo', label: 'Demo' },
   { href: '/pricing', label: 'Pricing' },
 ];

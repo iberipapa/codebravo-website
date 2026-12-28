@@ -1,13 +1,22 @@
 import Link from 'next/link';
 import { ArchitectureDiagram } from '@/components/ArchitectureDiagram';
-import { CtaBand, FaqList, ModuleGrid, OfferingGrid } from '@/components/Blocks';
+import { ApiTheater } from '@/components/ApiTheater';
+import { CtaBand, FaqList, ModuleGrid, NigeriaBand, OfferingGrid } from '@/components/Blocks';
 import { BarChart, DonutChart, LineChart } from '@/components/Charts';
 import { DemoTour } from '@/components/DemoTour';
+import { GatePipeline } from '@/components/GatePipeline';
 import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
-import { PlanCards } from '@/components/PricingTable';
+import { ProspectJourney } from '@/components/Journeys';
 import { SectionHead } from '@/components/PageShell';
-import { costByType, readiness, responseTrend } from '@/content/demo-sample';
+import { PlanCards } from '@/components/PricingTable';
+import { Ticker } from '@/components/Ticker';
+import {
+  costByResponder,
+  equipmentStatus,
+  incidentsOverTime,
+  responseByIncident,
+} from '@/content/charts';
 import { faqLd, softwareLd } from '@/lib/jsonld';
 import { metaFor } from '@/lib/metadata';
 
@@ -17,74 +26,95 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <div className="container-x space-y-20">
+      <Ticker />
+      <div className="container-x mt-20 space-y-28">
         <section aria-labelledby="what">
           <SectionHead
+            eyebrow="The platform"
             title="One platform for the whole operation"
-            intro="Six connected capabilities, from the roster to the report."
+            intro="Eight connected capabilities, from the roster to the report, with no spreadsheets in between."
           />
           <OfferingGrid />
-          <p className="mt-4">
+          <p className="mt-5">
             <Link href="/features" className="font-semibold text-brand underline">
-              Explore all features
+              See every feature in detail
             </Link>
           </p>
         </section>
 
         <section aria-labelledby="tour">
           <SectionHead
-            title="See an incident from alert to report"
-            intro="A 20-second tour with sample data. Use the controls or arrow keys."
+            eyebrow="Interactive demo"
+            title="Follow one incident from alert to report"
+            intro="A building collapse in Ikoyi, using sample data from our demo organisation. Step through it or let it play."
           />
           <DemoTour />
         </section>
 
         <section aria-labelledby="insight">
           <SectionHead
-            title="Decisions backed by your own records"
-            intro="Dashboards built from the activity, equipment and cost data you already capture."
+            eyebrow="Insight"
+            title="Your records become answers"
+            intro="Every chart below is shaped like a real analytics response: incidents over time, response duration, equipment status and cost."
           />
-          <div className="grid gap-4 md:grid-cols-3">
-            <LineChart data={responseTrend} />
-            <BarChart data={readiness} />
-            <DonutChart data={costByType} />
+          <div className="grid gap-4 md:grid-cols-2">
+            <BarChart data={responseByIncident} max={60} />
+            <DonutChart data={equipmentStatus} center="4/5" />
+            <BarChart data={{ ...costByResponder }} />
+            <LineChart data={incidentsOverTime} />
+          </div>
+        </section>
+
+        <section aria-labelledby="gates">
+          <SectionHead
+            eyebrow="Behind every request"
+            title="See how the platform decides, protects and recovers"
+            intro="Live examples of dashboard responses, background reports, safe retries, tenant isolation and clear errors."
+          />
+          <ApiTheater />
+          <div className="mt-8">
+            <GatePipeline />
           </div>
         </section>
 
         <section aria-labelledby="modules">
           <SectionHead
-            title="Specialist modules for high-risk work"
-            intro="Add only the capabilities you need. Each attaches to your incident records."
+            eyebrow="Specialist modules"
+            title="Depth where the stakes are highest"
+            intro="HazMat, K9, Lost Person and Flood Response attach to the incident you are already running."
           />
           <ModuleGrid />
         </section>
 
+        <section aria-labelledby="start">
+          <SectionHead
+            eyebrow="Get started"
+            title="Every sign-up is reviewed by a person"
+            intro="Free access is not an instant account. We review each request, confirm what you need, then send a secure invitation."
+          />
+          <ProspectJourney />
+          <p className="mt-5">
+            <Link href="/signup" className="btn btn-primary">
+              Sign up for Free
+            </Link>
+          </p>
+        </section>
+
         <section aria-labelledby="arch">
           <SectionHead
-            title="Built to keep customers separate"
-            intro="A modular platform where every record belongs to one organisation."
+            eyebrow="Built to separate customers"
+            title="A modular platform where every record belongs to one organisation"
+            intro="Core domains, paid specialist modules and shared platform services, with strict boundaries between them."
           />
           <div className="grid gap-6 lg:grid-cols-2">
             <ArchitectureDiagram />
-            <div className="card self-start">
-              <h3 className="font-bold">Your data stays yours</h3>
-              <ul className="mt-3 list-inside list-disc space-y-1 text-muted">
-                <li>Isolation enforced in the app and in the database</li>
-                <li>Staff need your approval for support access</li>
-                <li>Every support action is logged</li>
-              </ul>
-              <Link
-                href="/security"
-                className="mt-4 inline-block font-semibold text-brand underline"
-              >
-                Read the security overview
-              </Link>
-            </div>
+            <NigeriaBand />
           </div>
         </section>
 
         <section aria-labelledby="pricing">
           <SectionHead
+            eyebrow="Pricing"
             title="Simple pricing in naira"
             intro="Start free. Upgrade when your team grows."
           />
@@ -92,8 +122,8 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="faq">
-          <SectionHead title="Common questions" />
-          <FaqList limit={5} />
+          <SectionHead eyebrow="FAQ" title="Common questions" />
+          <FaqList limit={6} />
           <p className="mt-4">
             <Link href="/faq" className="font-semibold text-brand underline">
               More questions
