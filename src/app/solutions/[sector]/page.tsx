@@ -4,6 +4,7 @@ import { CtaBand } from '@/components/Blocks';
 import { PageShell, SectionHead } from '@/components/PageShell';
 import { modules } from '@/content/modules';
 import { sectors } from '@/content/sectors';
+import { useCases } from '@/content/usecases';
 import { metaFor } from '@/lib/metadata';
 
 export const dynamicParams = false;
@@ -77,6 +78,27 @@ export default async function Page({ params }: { params: Promise<{ sector: strin
                   {m.title} →
                 </Link>
               ))}
+            </div>
+          </section>
+        )}
+        {useCases.some((x) => x.sectorSlug === s.slug) && (
+          <section>
+            <SectionHead
+              title="Use cases"
+              intro="Realistic scenarios with real locations and nearby facilities."
+            />
+            <div className="flex flex-wrap gap-3">
+              {useCases
+                .filter((x) => x.sectorSlug === s.slug)
+                .map((x) => (
+                  <Link
+                    key={x.slug}
+                    href={`/use-cases/${x.slug}`}
+                    className="card card-hover !py-4 font-semibold"
+                  >
+                    {x.title}
+                  </Link>
+                ))}
             </div>
           </section>
         )}

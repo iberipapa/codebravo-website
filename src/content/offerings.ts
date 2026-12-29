@@ -86,7 +86,7 @@ export const offerings: Offering[] = [
     bullets: [
       'SMS, email and WhatsApp',
       'Your own provider per channel',
-      'Queued delivery with retries',
+      'Delivery handled in the background',
       'System messages from CodeBravo for maintenance and releases',
     ],
     icon: 'chat',
@@ -94,14 +94,14 @@ export const offerings: Offering[] = [
   {
     slug: 'access',
     title: 'Access and security',
-    summary: 'Four independent checks guard every specialist feature.',
+    summary: 'Your data stays separate, and specialist features open only for the right people.',
     detail:
-      'Module present, feature flag on, organisation entitled, user permitted. Support staff only see your data in a session you approve.',
+      'Every organisation is isolated from every other. Specialist modules open only for plans that include them and users who are permitted. Support staff only see your data in a session you approve.',
     bullets: [
-      'Tenant isolation with row-level security',
+      'Each organisation isolated from the others',
       'Approved, time-limited support sessions',
       'Audit log of support actions',
-      'Idempotency keys for safe retries',
+      'No duplicate records after a dropped connection',
     ],
     icon: 'shield',
   },

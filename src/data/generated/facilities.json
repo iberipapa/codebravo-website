@@ -1,0 +1,1322 @@
+{
+  "byState": {
+    "Bayelsa": {
+      "total": 579,
+      "hospitals": 117,
+      "clinics": 63,
+      "primary": 353,
+      "other": 46,
+      "mapped": 471
+    },
+    "Ondo": {
+      "total": 1700,
+      "hospitals": 238,
+      "clinics": 810,
+      "primary": 518,
+      "other": 134,
+      "mapped": 1295
+    },
+    "Ogun": {
+      "total": 2488,
+      "hospitals": 479,
+      "clinics": 1174,
+      "primary": 590,
+      "other": 245,
+      "mapped": 2098
+    },
+    "Jigawa": {
+      "total": 1071,
+      "hospitals": 17,
+      "clinics": 181,
+      "primary": 658,
+      "other": 215,
+      "mapped": 1027
+    },
+    "Nasarawa": {
+      "total": 1669,
+      "hospitals": 119,
+      "clinics": 571,
+      "primary": 857,
+      "other": 122,
+      "mapped": 1351
+    },
+    "Abia": {
+      "total": 2065,
+      "hospitals": 418,
+      "clinics": 626,
+      "primary": 950,
+      "other": 71,
+      "mapped": 1523
+    },
+    "Enugu": {
+      "total": 2100,
+      "hospitals": 401,
+      "clinics": 667,
+      "primary": 834,
+      "other": 198,
+      "mapped": 1683
+    },
+    "Osun": {
+      "total": 2530,
+      "hospitals": 359,
+      "clinics": 703,
+      "primary": 1245,
+      "other": 223,
+      "mapped": 1902
+    },
+    "Oyo": {
+      "total": 2840,
+      "hospitals": 373,
+      "clinics": 1123,
+      "primary": 1106,
+      "other": 238,
+      "mapped": 2480
+    },
+    "Kaduna": {
+      "total": 2281,
+      "hospitals": 352,
+      "clinics": 1248,
+      "primary": 632,
+      "other": 49,
+      "mapped": 1922
+    },
+    "Gombe": {
+      "total": 1265,
+      "hospitals": 59,
+      "clinics": 542,
+      "primary": 391,
+      "other": 273,
+      "mapped": 1172
+    },
+    "Sokoto": {
+      "total": 1322,
+      "hospitals": 69,
+      "clinics": 217,
+      "primary": 1008,
+      "other": 28,
+      "mapped": 1217
+    },
+    "Kogi": {
+      "total": 2157,
+      "hospitals": 194,
+      "clinics": 526,
+      "primary": 1414,
+      "other": 23,
+      "mapped": 1879
+    },
+    "Imo": {
+      "total": 2955,
+      "hospitals": 594,
+      "clinics": 1132,
+      "primary": 978,
+      "other": 251,
+      "mapped": 2229
+    },
+    "Borno": {
+      "total": 1305,
+      "hospitals": 167,
+      "clinics": 502,
+      "primary": 557,
+      "other": 79,
+      "mapped": 1204
+    },
+    "Taraba": {
+      "total": 1908,
+      "hospitals": 76,
+      "clinics": 564,
+      "primary": 1243,
+      "other": 25,
+      "mapped": 1711
+    },
+    "Rivers": {
+      "total": 1696,
+      "hospitals": 292,
+      "clinics": 312,
+      "primary": 839,
+      "other": 253,
+      "mapped": 1092
+    },
+    "Delta": {
+      "total": 1440,
+      "hospitals": 243,
+      "clinics": 426,
+      "primary": 573,
+      "other": 198,
+      "mapped": 1174
+    },
+    "Akwa Ibom": {
+      "total": 1369,
+      "hospitals": 208,
+      "clinics": 288,
+      "primary": 750,
+      "other": 123,
+      "mapped": 1110
+    },
+    "Cross River": {
+      "total": 1910,
+      "hospitals": 121,
+      "clinics": 393,
+      "primary": 1293,
+      "other": 103,
+      "mapped": 1775
+    },
+    "Lagos": {
+      "total": 4096,
+      "hospitals": 1582,
+      "clinics": 1376,
+      "primary": 763,
+      "other": 375,
+      "mapped": 3196
+    },
+    "Benue": {
+      "total": 3416,
+      "hospitals": 256,
+      "clinics": 1416,
+      "primary": 1605,
+      "other": 139,
+      "mapped": 2719
+    },
+    "Bauchi": {
+      "total": 1934,
+      "hospitals": 181,
+      "clinics": 547,
+      "primary": 1168,
+      "other": 38,
+      "mapped": 1770
+    },
+    "Kwara": {
+      "total": 1522,
+      "hospitals": 246,
+      "clinics": 633,
+      "primary": 615,
+      "other": 28,
+      "mapped": 1214
+    },
+    "Katsina": {
+      "total": 2703,
+      "hospitals": 48,
+      "clinics": 1607,
+      "primary": 1028,
+      "other": 20,
+      "mapped": 2649
+    },
+    "Kano": {
+      "total": 2190,
+      "hospitals": 161,
+      "clinics": 623,
+      "primary": 1265,
+      "other": 141,
+      "mapped": 1926
+    },
+    "Ebonyi": {
+      "total": 1707,
+      "hospitals": 180,
+      "clinics": 521,
+      "primary": 833,
+      "other": 173,
+      "mapped": 1475
+    },
+    "Plateau": {
+      "total": 2473,
+      "hospitals": 205,
+      "clinics": 733,
+      "primary": 1375,
+      "other": 160,
+      "mapped": 2059
+    },
+    "Adamawa": {
+      "total": 1762,
+      "hospitals": 191,
+      "clinics": 398,
+      "primary": 990,
+      "other": 183,
+      "mapped": 1745
+    },
+    "Zamfara": {
+      "total": 1221,
+      "hospitals": 42,
+      "clinics": 304,
+      "primary": 865,
+      "other": 10,
+      "mapped": 1192
+    },
+    "Niger": {
+      "total": 3383,
+      "hospitals": 161,
+      "clinics": 1163,
+      "primary": 1757,
+      "other": 302,
+      "mapped": 2769
+    },
+    "Kebbi": {
+      "total": 1396,
+      "hospitals": 58,
+      "clinics": 288,
+      "primary": 1035,
+      "other": 15,
+      "mapped": 1349
+    },
+    "Anambra": {
+      "total": 2667,
+      "hospitals": 448,
+      "clinics": 921,
+      "primary": 1033,
+      "other": 265,
+      "mapped": 2218
+    },
+    "Yobe": {
+      "total": 934,
+      "hospitals": 144,
+      "clinics": 222,
+      "primary": 562,
+      "other": 6,
+      "mapped": 872
+    },
+    "Ekiti": {
+      "total": 1090,
+      "hospitals": 196,
+      "clinics": 548,
+      "primary": 325,
+      "other": 21,
+      "mapped": 943
+    },
+    "FCT": {
+      "total": 1124,
+      "hospitals": 243,
+      "clinics": 395,
+      "primary": 357,
+      "other": 129,
+      "mapped": 749
+    },
+    "Edo": {
+      "total": 1879,
+      "hospitals": 329,
+      "clinics": 591,
+      "primary": 829,
+      "other": 130,
+      "mapped": 1336
+    }
+  },
+  "nearby": {
+    "lagos-campus-drill": {
+      "totalWithinRadius": 473,
+      "hospitals": 301,
+      "clinics": 153,
+      "diagnostic": 19,
+      "bloodBanks": 0,
+      "items": [
+        {
+          "name": "Kaaf Medical Center",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Lagos Mainland",
+          "source": "GRID3",
+          "dKm": 0.4,
+          "dx": -0.17,
+          "dy": -0.36
+        },
+        {
+          "name": "Unilag Medical Center",
+          "category": "HOSPITAL",
+          "ownership": "Public",
+          "lga": "Lagos Mainland",
+          "source": "GRID3",
+          "dKm": 0.4,
+          "dx": -0.26,
+          "dy": -0.36
+        },
+        {
+          "name": "Kesington Adebukunola Adebutu Foundation",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Lagos Mainland",
+          "source": "GRID3",
+          "dKm": 0.5,
+          "dx": -0.29,
+          "dy": -0.36
+        },
+        {
+          "name": "First Royal Medical Clinic",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Shomolu",
+          "source": "GRID3",
+          "dKm": 1.5,
+          "dx": -1.28,
+          "dy": 0.71
+        },
+        {
+          "name": "First Royal Medical Centre",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Shomolu",
+          "source": "GRID3",
+          "dKm": 1.5,
+          "dx": -1.25,
+          "dy": 0.78
+        },
+        {
+          "name": "The Peak Mark Clinic",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Shomolu",
+          "source": "GRID3",
+          "dKm": 1.7,
+          "dx": -1.48,
+          "dy": 0.88
+        },
+        {
+          "name": "May Center Health Care Center",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Shomolu",
+          "source": "GRID3",
+          "dKm": 1.7,
+          "dx": -1.39,
+          "dy": 0.97
+        },
+        {
+          "name": "Beulah Medical Center",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Shomolu",
+          "source": "GRID3",
+          "dKm": 1.7,
+          "dx": -1.42,
+          "dy": 0.9
+        },
+        {
+          "name": "Peck Mark Clinic",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Shomolu",
+          "source": "GRID3",
+          "dKm": 1.7,
+          "dx": -1.39,
+          "dy": 0.98
+        },
+        {
+          "name": "St Luke Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Public",
+          "lga": "Lagos Mainland",
+          "source": "GRID3",
+          "dKm": 1.7,
+          "dx": -1.66,
+          "dy": -0.46
+        },
+        {
+          "name": "A.O.M Specialist",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Shomolu",
+          "source": "GRID3",
+          "dKm": 1.7,
+          "dx": -1.63,
+          "dy": -0.6
+        },
+        {
+          "name": "Fidelity Medical Center",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Shomolu",
+          "source": "GRID3",
+          "dKm": 1.8,
+          "dx": -1.58,
+          "dy": 0.87
+        },
+        {
+          "name": "Jones Specialist",
+          "category": "GENERAL_HOSPITAL",
+          "ownership": "Private",
+          "lga": "Lagos Mainland",
+          "source": "GRID3",
+          "dKm": 1.8,
+          "dx": -1.68,
+          "dy": -0.76
+        },
+        {
+          "name": "Akaka Diagnostic Center",
+          "category": "DIAGNOSTIC",
+          "ownership": "Private",
+          "lga": "Shomolu",
+          "source": "GRID3",
+          "dKm": 1.8,
+          "dx": -1.33,
+          "dy": 1.2
+        },
+        {
+          "name": "Lagos University Teaching Hospital Luth",
+          "category": "TEACHING_HOSPITAL",
+          "ownership": "Public",
+          "lga": "Mushin",
+          "source": "GRID3",
+          "dKm": 5,
+          "dx": -4.97,
+          "dy": 0
+        },
+        {
+          "name": "Oshodi Federal Medical Center",
+          "category": "FEDERAL_MEDICAL_CENTRE",
+          "ownership": null,
+          "lga": "Mushin",
+          "source": "GRID3",
+          "dKm": 6.5,
+          "dx": -5.38,
+          "dy": 3.68
+        }
+      ]
+    },
+    "lekki-flood-rescue": {
+      "totalWithinRadius": 174,
+      "hospitals": 104,
+      "clinics": 64,
+      "diagnostic": 6,
+      "bloodBanks": 0,
+      "items": [
+        {
+          "name": "Clear View Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 0.4,
+          "dx": 0.31,
+          "dy": -0.31
+        },
+        {
+          "name": "Vip Clinic",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 0.6,
+          "dx": 0.39,
+          "dy": 0.52
+        },
+        {
+          "name": "The Premier Specialist Hospital",
+          "category": "SPECIALIST_HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 0.6,
+          "dx": 0.09,
+          "dy": -0.57
+        },
+        {
+          "name": "Rainbow Specialist Medical Centre",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 0.7,
+          "dx": 0.59,
+          "dy": 0.45
+        },
+        {
+          "name": "Olive Multi Specialist Hospital",
+          "category": "SPECIALIST_HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 0.9,
+          "dx": -0.28,
+          "dy": -0.9
+        },
+        {
+          "name": "Lilly Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 1.7,
+          "dx": 0.82,
+          "dy": -1.5
+        },
+        {
+          "name": "Verdic Life Care Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 1.7,
+          "dx": 0,
+          "dy": -1.75
+        },
+        {
+          "name": "Reddot Medical Centre",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 1.7,
+          "dx": 0.82,
+          "dy": -1.5
+        },
+        {
+          "name": "Emobile Specialist Hospital",
+          "category": "SPECIALIST_HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 1.8,
+          "dx": -1.11,
+          "dy": -1.48
+        },
+        {
+          "name": "Niyot Medical Centre",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 1.9,
+          "dx": -1.72,
+          "dy": -0.91
+        },
+        {
+          "name": "The Premier Specialist Hospital",
+          "category": "SPECIALIST_HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 2,
+          "dx": -1.66,
+          "dy": -1.09
+        },
+        {
+          "name": "Ever Care Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 2,
+          "dx": -1.7,
+          "dy": -1.12
+        },
+        {
+          "name": "Amethyst Healthcare And Diagnostic Center",
+          "category": "DIAGNOSTIC",
+          "ownership": "Private",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 2.2,
+          "dx": -0.48,
+          "dy": -2.16
+        },
+        {
+          "name": "Dan Spring Faith Clinic",
+          "category": "CLINIC",
+          "ownership": "Public",
+          "lga": "Eti Osa",
+          "source": "GRID3",
+          "dKm": 2.2,
+          "dx": 1.18,
+          "dy": 1.83
+        }
+      ]
+    },
+    "apapa-chemical-spill": {
+      "totalWithinRadius": 532,
+      "hospitals": 359,
+      "clinics": 154,
+      "diagnostic": 19,
+      "bloodBanks": 0,
+      "items": [
+        {
+          "name": "T And S Hospital Bombay Apapa",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.3,
+          "dx": 0.17,
+          "dy": -0.24
+        },
+        {
+          "name": "T And S Hospital",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.3,
+          "dx": 0.18,
+          "dy": -0.23
+        },
+        {
+          "name": "Mandot Hospital Calcuttaapapa",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.4,
+          "dx": 0.07,
+          "dy": -0.43
+        },
+        {
+          "name": "Tincan Hospital Apapa",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.5,
+          "dx": 0.09,
+          "dy": -0.48
+        },
+        {
+          "name": "Apapa General Hospital",
+          "category": "GENERAL_HOSPITAL",
+          "ownership": "Public",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.5,
+          "dx": 0.49,
+          "dy": -0.15
+        },
+        {
+          "name": "Unicare Clinic",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.5,
+          "dx": 0.45,
+          "dy": -0.22
+        },
+        {
+          "name": "Medical Medical Centre",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.5,
+          "dx": 0.54,
+          "dy": -0.04
+        },
+        {
+          "name": "Sacred Heart Clinic",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.5,
+          "dx": 0.44,
+          "dy": 0.19
+        },
+        {
+          "name": "Majoroh Medical Center",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.6,
+          "dx": 0.57,
+          "dy": 0.29
+        },
+        {
+          "name": "Lagoon Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.6,
+          "dx": -0.56,
+          "dy": -0.32
+        },
+        {
+          "name": "Taan Medical Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.7,
+          "dx": 0.59,
+          "dy": 0.42
+        },
+        {
+          "name": "Paras Medical And Diagnosis Center",
+          "category": "DIAGNOSTIC",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.7,
+          "dx": -0.69,
+          "dy": -0.1
+        },
+        {
+          "name": "Taan Medico Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.7,
+          "dx": 0.58,
+          "dy": 0.41
+        },
+        {
+          "name": "Honeywell Flourmills Clinic",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Apapa",
+          "source": "GRID3",
+          "dKm": 0.7,
+          "dx": -0.54,
+          "dy": -0.41
+        },
+        {
+          "name": "Lagos University Teaching Hospital Luth",
+          "category": "TEACHING_HOSPITAL",
+          "ownership": "Public",
+          "lga": "Mushin",
+          "source": "GRID3",
+          "dKm": 8.3,
+          "dx": -1.11,
+          "dy": 8.22
+        }
+      ]
+    },
+    "abuja-community-response": {
+      "totalWithinRadius": 94,
+      "hospitals": 60,
+      "clinics": 23,
+      "diagnostic": 11,
+      "bloodBanks": 0,
+      "items": [
+        {
+          "name": "St Francois Medical Centre",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 0.5,
+          "dx": 0.55,
+          "dy": 0.01
+        },
+        {
+          "name": "Kings Care Hospital Ltd",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 0.5,
+          "dx": -0.35,
+          "dy": -0.38
+        },
+        {
+          "name": "Primed Clinic And Diagnostic",
+          "category": "DIAGNOSTIC",
+          "ownership": "Public",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 0.6,
+          "dx": 0.18,
+          "dy": -0.55
+        },
+        {
+          "name": "The Center Clinic",
+          "category": "CLINIC",
+          "ownership": "Public",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 0.8,
+          "dx": 0.42,
+          "dy": 0.72
+        },
+        {
+          "name": "Wuse General Hospital",
+          "category": "GENERAL_HOSPITAL",
+          "ownership": "Public",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 1.1,
+          "dx": -0.82,
+          "dy": -0.69
+        },
+        {
+          "name": "Limi Children`s Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Abuja Municipal",
+          "source": "OSM",
+          "dKm": 1.1,
+          "dx": 1.05,
+          "dy": 0.16
+        },
+        {
+          "name": "Health Assurance Clinic (Wuse Zone 4)",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 1.2,
+          "dx": 1.05,
+          "dy": -0.68
+        },
+        {
+          "name": "Iduna Specialist Hospital",
+          "category": "SPECIALIST_HOSPITAL",
+          "ownership": "Private",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 1.4,
+          "dx": -1.27,
+          "dy": 0.64
+        },
+        {
+          "name": "Frsc Medical Center",
+          "category": "HOSPITAL",
+          "ownership": "Public",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 1.5,
+          "dx": -1.53,
+          "dy": 0.13
+        },
+        {
+          "name": "Synlab",
+          "category": "DIAGNOSTIC",
+          "ownership": null,
+          "lga": "Abuja Municipal",
+          "source": "OSM",
+          "dKm": 1.8,
+          "dx": -0.74,
+          "dy": 1.64
+        },
+        {
+          "name": "Maitama General Hospital",
+          "category": "GENERAL_HOSPITAL",
+          "ownership": "Public",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 2,
+          "dx": 0.47,
+          "dy": 1.91
+        },
+        {
+          "name": "Migration Health Assessment Center - Abuja",
+          "category": "HOSPITAL",
+          "ownership": null,
+          "lga": "Abuja Municipal",
+          "source": "OSM",
+          "dKm": 2,
+          "dx": -0.57,
+          "dy": 1.93
+        },
+        {
+          "name": "Avon Medical Service",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 2.1,
+          "dx": 1.98,
+          "dy": 0.61
+        },
+        {
+          "name": "Sauki Private Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 2.1,
+          "dx": -2.11,
+          "dy": 0.24
+        },
+        {
+          "name": "Federal Road Safety Corps Medical Centre",
+          "category": "FEDERAL_MEDICAL_CENTRE",
+          "ownership": "Public",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 8.9,
+          "dx": -7.89,
+          "dy": 4.21
+        },
+        {
+          "name": "Jabi Federal Medical Center",
+          "category": "FEDERAL_MEDICAL_CENTRE",
+          "ownership": "Public",
+          "lga": "Municipal Area Council",
+          "source": "GRID3",
+          "dKm": 9.7,
+          "dx": -7.59,
+          "dy": -6.06
+        }
+      ]
+    },
+    "port-harcourt-industrial": {
+      "totalWithinRadius": 85,
+      "hospitals": 51,
+      "clinics": 26,
+      "diagnostic": 8,
+      "bloodBanks": 0,
+      "items": [
+        {
+          "name": "Cleveland Clinic",
+          "category": "CLINIC",
+          "ownership": null,
+          "lga": "Obia/Akpor",
+          "source": "OSM",
+          "dKm": 1.7,
+          "dx": -0.16,
+          "dy": 1.7
+        },
+        {
+          "name": "Ansett Diagnostics Specialist Hospital",
+          "category": "DIAGNOSTIC",
+          "ownership": "Private",
+          "lga": "Obio/Akpor",
+          "source": "GRID3",
+          "dKm": 1.8,
+          "dx": -0.09,
+          "dy": 1.81
+        },
+        {
+          "name": "Ansett Diagotics Hospital",
+          "category": "HOSPITAL",
+          "ownership": null,
+          "lga": "Obia/Akpor",
+          "source": "OSM",
+          "dKm": 1.8,
+          "dx": -0.08,
+          "dy": 1.83
+        },
+        {
+          "name": "Precision Imaging Consultant",
+          "category": "DIAGNOSTIC",
+          "ownership": null,
+          "lga": "Obia/Akpor",
+          "source": "OSM",
+          "dKm": 1.9,
+          "dx": 1.17,
+          "dy": 1.46
+        },
+        {
+          "name": "Tehilah Children Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Port-Harcourt",
+          "source": "GRID3",
+          "dKm": 2.1,
+          "dx": 0.15,
+          "dy": -2.09
+        },
+        {
+          "name": "Woji Cottage Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Public",
+          "lga": "Obio/Akpor",
+          "source": "GRID3",
+          "dKm": 2.3,
+          "dx": 2.23,
+          "dy": 0.37
+        },
+        {
+          "name": "Princess Medical Clinic Nigeria Limited",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Port-Harcourt",
+          "source": "GRID3",
+          "dKm": 2.3,
+          "dx": -2.25,
+          "dy": -0.5
+        },
+        {
+          "name": "Stevenson Medical Ltd",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Port-Harcourt",
+          "source": "GRID3",
+          "dKm": 2.3,
+          "dx": 0.08,
+          "dy": -2.34
+        },
+        {
+          "name": "Health Of The Sick Hospital",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Port-Harcourt",
+          "source": "GRID3",
+          "dKm": 2.4,
+          "dx": -2.01,
+          "dy": -1.3
+        },
+        {
+          "name": "Antek Medical Laboratories",
+          "category": "DIAGNOSTIC",
+          "ownership": null,
+          "lga": "Obia/Akpor",
+          "source": "OSM",
+          "dKm": 2.5,
+          "dx": -1.49,
+          "dy": 1.99
+        },
+        {
+          "name": "PIX Centre",
+          "category": "CLINIC",
+          "ownership": null,
+          "lga": "Obia/Akpor",
+          "source": "OSM",
+          "dKm": 2.6,
+          "dx": -1.16,
+          "dy": 2.33
+        },
+        {
+          "name": "PIX Centre",
+          "category": "CLINIC",
+          "ownership": null,
+          "lga": "Obia/Akpor",
+          "source": "OSM",
+          "dKm": 2.6,
+          "dx": -1.18,
+          "dy": 2.33
+        },
+        {
+          "name": "Global Rayfield Medical Center",
+          "category": "HOSPITAL",
+          "ownership": null,
+          "lga": "Port-Harcourt",
+          "source": "OSM",
+          "dKm": 2.6,
+          "dx": 0.06,
+          "dy": -2.61
+        },
+        {
+          "name": "Whimsical Clinic",
+          "category": "CLINIC",
+          "ownership": null,
+          "lga": "Obia/Akpor",
+          "source": "OSM",
+          "dKm": 2.7,
+          "dx": -1.35,
+          "dy": 2.33
+        }
+      ]
+    },
+    "zaria-campus-search": {
+      "totalWithinRadius": 111,
+      "hospitals": 29,
+      "clinics": 82,
+      "diagnostic": 0,
+      "bloodBanks": 0,
+      "items": [
+        {
+          "name": "Abu Medical Center",
+          "category": "HOSPITAL",
+          "ownership": "Public",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 0.4,
+          "dx": -0.25,
+          "dy": 0.33
+        },
+        {
+          "name": "Sick Bay",
+          "category": "HOSPITAL",
+          "ownership": null,
+          "lga": "Sabon-Gari",
+          "source": "OSM",
+          "dKm": 0.4,
+          "dx": -0.2,
+          "dy": 0.29
+        },
+        {
+          "name": "Geography Dept Medical Center",
+          "category": "HOSPITAL",
+          "ownership": null,
+          "lga": "Sabon-Gari",
+          "source": "OSM",
+          "dKm": 0.6,
+          "dx": -0.6,
+          "dy": 0.1
+        },
+        {
+          "name": "Jama'A Hospital ( Samaru )",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 0.9,
+          "dx": -0.21,
+          "dy": 0.87
+        },
+        {
+          "name": "Savannah Poly Clinic",
+          "category": "CLINIC",
+          "ownership": "Private",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 1.9,
+          "dx": 0.39,
+          "dy": 1.81
+        },
+        {
+          "name": "Danzeze Medical Center",
+          "category": "HOSPITAL",
+          "ownership": "Private",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 2.6,
+          "dx": 1.58,
+          "dy": -2.03
+        },
+        {
+          "name": "Hayin Liman Health Centre",
+          "category": "CLINIC",
+          "ownership": "Public",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 3,
+          "dx": 0.93,
+          "dy": -2.85
+        },
+        {
+          "name": "Sundu Health Clinic",
+          "category": "CLINIC",
+          "ownership": "Public",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 3.2,
+          "dx": 0.1,
+          "dy": 3.2
+        },
+        {
+          "name": "Narict Medical Center",
+          "category": "HOSPITAL",
+          "ownership": "Public",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 3.7,
+          "dx": 2.97,
+          "dy": 2.27
+        },
+        {
+          "name": "Palladan Health Clinic",
+          "category": "CLINIC",
+          "ownership": "Public",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 4.2,
+          "dx": 3.91,
+          "dy": -1.43
+        },
+        {
+          "name": "Bomo Health Clinic",
+          "category": "CLINIC",
+          "ownership": "Public",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 4.2,
+          "dx": -2.45,
+          "dy": 3.38
+        },
+        {
+          "name": "Unguwar Rimi Health Centre",
+          "category": "CLINIC",
+          "ownership": "Public",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 4.3,
+          "dx": 1.85,
+          "dy": 3.9
+        },
+        {
+          "name": "Layin Zomo Health Clinic",
+          "category": "CLINIC",
+          "ownership": "Public",
+          "lga": "Sabon Gari",
+          "source": "GRID3",
+          "dKm": 4.9,
+          "dx": 4.82,
+          "dy": -1.11
+        },
+        {
+          "name": "Rafin Magaji Health Centre",
+          "category": "CLINIC",
+          "ownership": "Public",
+          "lga": "Zaria",
+          "source": "GRID3",
+          "dKm": 5.1,
+          "dx": 0.75,
+          "dy": -5.06
+        },
+        {
+          "name": "Ahmadu Bello University Teaching Hospital",
+          "category": "TEACHING_HOSPITAL",
+          "ownership": "Public",
+          "lga": "Giwa",
+          "source": "GRID3",
+          "dKm": 5.8,
+          "dx": -5.23,
+          "dy": 2.61
+        },
+        {
+          "name": "Ahmadu Bello Teaching Hospital",
+          "category": "TEACHING_HOSPITAL",
+          "ownership": null,
+          "lga": "Zaria",
+          "source": "OSM",
+          "dKm": 10.3,
+          "dx": 6.59,
+          "dy": -7.96
+        }
+      ]
+    }
+  },
+  "centres": [
+    {
+      "slug": "lagos-campus-drill",
+      "place": "University of Lagos, Akoka",
+      "state": "Lagos",
+      "lga": "Lagos Mainland",
+      "lat": 6.5176,
+      "lng": 3.3989,
+      "radiusKm": 8
+    },
+    {
+      "slug": "lekki-flood-rescue",
+      "place": "Lekki Phase 1",
+      "state": "Lagos",
+      "lga": "Eti-Osa",
+      "lat": 6.4478,
+      "lng": 3.4723,
+      "radiusKm": 12
+    },
+    {
+      "slug": "apapa-chemical-spill",
+      "place": "Apapa Wharf",
+      "state": "Lagos",
+      "lga": "Apapa",
+      "lat": 6.4437,
+      "lng": 3.364,
+      "radiusKm": 10
+    },
+    {
+      "slug": "abuja-community-response",
+      "place": "Wuse, Abuja",
+      "state": "FCT",
+      "lga": "Abuja Municipal Area Council",
+      "lat": 9.069,
+      "lng": 7.477,
+      "radiusKm": 10
+    },
+    {
+      "slug": "port-harcourt-industrial",
+      "place": "Trans-Amadi Industrial Layout, Port Harcourt",
+      "state": "Rivers",
+      "lga": "Port Harcourt",
+      "lat": 4.813,
+      "lng": 7.039,
+      "radiusKm": 12
+    },
+    {
+      "slug": "zaria-campus-search",
+      "place": "Ahmadu Bello University, Zaria",
+      "state": "Kaduna",
+      "lga": "Sabon Gari",
+      "lat": 11.152,
+      "lng": 7.654,
+      "radiusKm": 15
+    }
+  ]
+}

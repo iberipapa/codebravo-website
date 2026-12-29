@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-28T23:30:38.859Z",
+  "sources": {
+    "institutions": {
+      "status": "ok",
+      "count": 753,
+      "licence": "CC0",
+      "url": "https://github.com/reality-farouqk/nigeria-tertiary-institutions-api"
+    },
+    "facilities": {
+      "status": "ok",
+      "count": 72147,
+      "licence": "GRID3 NGA Health Facilities v4.0 (CC BY 4.0); OpenStreetMap contributors (ODbL 1.0)",
+      "url": "https://github.com/AbuBkrrr/NHealth/blob/main/docs/FACILITY_DIRECTORY.md"
+    },
+    "statesApi": {
+      "status": "unavailable, used embedded capitals and LGAs derived from facility records",
+      "reason": "The operation was aborted due to timeout"
+    }
+  }
+}

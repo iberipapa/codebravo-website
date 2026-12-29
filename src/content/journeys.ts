@@ -16,22 +16,24 @@ export const prospectFlow: Stage[] = [
 ];
 
 export const prospectSideStates = [
-  { code: 'AWAITING_INFORMATION', note: 'We ask you for more detail, then review resumes.' },
-  { code: 'REJECTED', note: 'The request is declined and the record is closed.' },
-  { code: 'CANCELLED', note: 'Either side can stop the process before go-live.' },
+  {
+    code: 'AWAITING_INFORMATION',
+    label: 'More information needed',
+    note: 'We ask you for more detail, then review resumes.',
+  },
+  {
+    code: 'REJECTED',
+    label: 'Declined',
+    note: 'The request is declined and the record is closed.',
+  },
+  {
+    code: 'CANCELLED',
+    label: 'Cancelled',
+    note: 'Either side can stop the process before go-live.',
+  },
 ];
 
-export const orgStatuses = [
-  { code: 'ONBOARDING', note: 'Account is being set up.' },
-  { code: 'ACTIVE', note: 'Everything is available.' },
-  { code: 'PAYMENT_OVERDUE', note: 'A payment is late. Staff and billing contacts are notified.' },
-  { code: 'SUSPENDED', note: 'Access is paused by CodeBravo.' },
-  { code: 'CLOSED', note: 'Account is closed.' },
-];
-
-export const subscriptionStatuses = ['TRIALING', 'ACTIVE', 'PAST_DUE', 'CANCELLED', 'EXPIRED'];
-
-/** Support access: staff cannot see tenant data unless the customer approves. */
+/** Support access: staff cannot see your data unless you approve. */
 export const supportFlow: Stage[] = [
   {
     code: 'PENDING',
@@ -48,9 +50,9 @@ export const supportFlow: Stage[] = [
 ];
 
 export const supportLevels = [
-  { code: 'READ_ONLY', note: 'View only.' },
-  { code: 'TROUBLESHOOT', note: 'Diagnose problems without changing records.' },
-  { code: 'SUPPORT_WRITE', note: 'Make agreed changes on your behalf.' },
+  { code: 'View only', note: 'Staff can look but not change anything.' },
+  { code: 'Troubleshoot', note: 'Staff diagnose problems without changing records.' },
+  { code: 'Agreed changes', note: 'Staff make changes you have agreed to.' },
 ];
 
 /** Activity attendance states. */

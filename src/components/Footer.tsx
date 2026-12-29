@@ -33,6 +33,8 @@ export function Footer() {
               </li>
             ))}
             {[
+              ['/use-cases', 'Use cases'],
+              ['/coverage', 'Nigeria coverage'],
               ['/integrations', 'Integrations'],
               ['/security', 'Security'],
               ['/faq', 'FAQ'],
@@ -104,7 +106,10 @@ export function Footer() {
       </div>
       <div className="border-t border-line py-4">
         <div className="container-x flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-          <span>© {new Date().getFullYear()} CodeBravo.ng. All rights reserved.</span>
+          <span>
+            © {new Date().getFullYear()} CodeBravo.ng. Facility data: GRID3 (CC BY 4.0), ©
+            OpenStreetMap contributors (ODbL).
+          </span>
           <span className="inline-flex items-center gap-2">
             <Flag width={18} /> Proudly made in Nigeria
           </span>

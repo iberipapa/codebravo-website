@@ -180,3 +180,25 @@ Source of offering facts: the platform README, `docs/openapi.yaml`, `docs/INTEGR
 2. THE sign-up form SHALL collect name, email, phone, organisation, state, sector, team size and requested modules, mirroring the platform's prospect record.
 3. THE Website SHALL show the prospect lifecycle (new, under review, awaiting information, validated, onboarding, converted, with rejected and cancelled outcomes).
 4. THE Lead endpoint SHALL label submissions as sign-up, demo or sales so staff can triage them.
+
+### Requirement 14: Open Data and Realistic Use Cases
+
+**User Story:** As a visitor, I want realistic Nigerian scenarios so that I can picture the platform in my own setting.
+
+#### Acceptance Criteria
+
+1. THE Website SHALL provide at least six use cases, each tied to a named Nigerian location with state and local government area, and each showing the nearest hospitals, clinics and diagnostic centres by distance on an interactive plot.
+2. THE Website SHALL source facility data from the GRID3 and OpenStreetMap derived N-Health facility directory, tertiary institution data from the open Nigeria Tertiary Institutions dataset, and states and LGAs from the public Nigeria states and LGA service.
+3. THE data SHALL be fetched only at build or sync time by `scripts/sync-data.mjs` over HTTPS from fixed hosts, written as small derived JSON files, and never fetched from the browser.
+4. IF the states and LGA service is unavailable, THEN THE sync SHALL keep the previous copy or fall back to embedded capitals with LGAs derived from facility records, and SHALL record that fallback in the data metadata.
+5. THE Website SHALL show the required attribution (GRID3 CC BY 4.0, OpenStreetMap contributors ODbL, CC0 dataset) and a note that the data is non-validated and the scenarios are fictional.
+6. THE Website SHALL provide a coverage explorer by state, and the sign-up form SHALL offer state and local government area fields.
+
+### Requirement 15: Buyer-Relevant Content Only
+
+**User Story:** As a buyer, I want content about outcomes, not platform internals.
+
+#### Acceptance Criteria
+
+1. THE Website SHALL NOT show internal architecture (application entry points, platform services, domain packages), API paths, error codes, status codes, idempotency or gate-check details.
+2. THE Website SHALL describe security and access control in plain language.

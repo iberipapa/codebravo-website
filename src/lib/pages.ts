@@ -6,7 +6,8 @@ import { offerings } from '@/content/offerings';
 import { formatLimit, plans, priceLine } from '@/content/plans';
 import { sectors } from '@/content/sectors';
 import { site } from '@/content/site';
-import { gateOrder } from '@/lib/gates';
+import { useCases } from '@/content/usecases';
+import { facilityLabel, findInstitution, institutionsIn, nearbyByScenario, totals } from '@/data';
 
 export type PageDef = {
   path: string;
@@ -27,6 +28,24 @@ const plansMd = () =>
     )
     .join('\n\n');
 
+const useCaseMd = (u: (typeof useCases)[number]) => {
+  const near = nearbyByScenario[u.slug];
+  const inst = institutionsIn(u.state);
+  const named = u.institution ? findInstitution(u.institution) : undefined;
+  return [
+    `${u.summary}\n\nPlace: ${u.place}, ${u.lga}, ${u.stateLabel}. Plan: ${u.plan}. Modules: ${u.modules.join(', ')}.`,
+    `## Situation\n\n${u.situation}`,
+    `## Steps\n\n${numbered(u.steps.map((s) => `**${s.title}**: ${s.detail}`))}`,
+    near
+      ? `## Nearby medical facilities\n\n${near.totalWithinRadius} mapped facilities within the search radius (${near.hospitals} hospitals, ${near.clinics} clinics, ${near.diagnostic} diagnostic centres). Nearest:\n\n${list(near.items.slice(0, 5).map((i) => `${i.name} (${facilityLabel[i.category] ?? i.category}), ${i.dKm.toFixed(1)} km`))}\n\nData is non-validated. Verify before relying on it in an emergency.`
+      : '',
+    `## Education context\n\n${u.stateLabel} has ${inst.total} registered tertiary institutions.${named ? ` ${named.name} (${named.category.toLowerCase()}) lists ${named.faculties} faculties or colleges.` : ''}`,
+    `## Outcomes\n\n${list(u.outcomes)}`,
+    'Sources: GRID3 (CC BY 4.0), OpenStreetMap contributors (ODbL), Nigeria Tertiary Institutions dataset (CC0). The scenario is fictional and the location is approximate.',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+};
 const faqMd = () => faqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n');
 
 const prospectMd = () =>
@@ -67,7 +86,7 @@ export const pages: PageDef[] = [
       title: `${m.title} module | CodeBravo.ng`,
       description: `${m.tagline} ${m.summary}`.slice(0, 160),
       md: () =>
-        `${m.summary}\n\n## Capabilities\n\n${list(m.capabilities)}\n\n## Workflow\n\n${numbered(m.workflow)}\n\n${m.sample}\n\nAccess needs all four gates: module present, feature flag on, organisation entitled, user permitted.`,
+        `${m.summary}\n\n## Capabilities\n\n${list(m.capabilities)}\n\n## Workflow\n\n${numbered(m.workflow)}\n\n${m.sample}\n\nThe module opens for organisations whose plan includes it and for users who are permitted.`,
     }),
   ),
   ...sectors.map(
@@ -83,12 +102,40 @@ export const pages: PageDef[] = [
     }),
   ),
   {
+    path: '/use-cases',
+    title: 'Use cases | CodeBravo.ng',
+    description:
+      'Six realistic Nigerian scenarios, from a campus drill in Lagos to a missing person search in Zaria, using real place data and nearby hospitals.',
+    md: () =>
+      useCases
+        .map(
+          (u) =>
+            `## ${u.title}\n\n${u.place}, ${u.stateLabel}. ${u.summary}\n\nRead more: ${site.url}/use-cases/${u.slug}`,
+        )
+        .join('\n\n'),
+  },
+  ...useCases.map(
+    (u): PageDef => ({
+      path: `/use-cases/${u.slug}`,
+      title: `${u.title} | CodeBravo.ng`,
+      description: `${u.summary} ${u.place}.`.slice(0, 160),
+      md: () => useCaseMd(u),
+    }),
+  ),
+  {
+    path: '/coverage',
+    title: 'Nigeria coverage | CodeBravo.ng',
+    description: `Explore ${totals.states} states, local government areas, ${totals.institutions} tertiary institutions and tens of thousands of health facilities in our location data.`,
+    md: () =>
+      `Location data covers ${totals.states} states and the FCT, ${totals.institutions} tertiary institutions and ${totals.facilities.toLocaleString('en-NG')} listed health facilities.\n\nSources: GRID3 (CC BY 4.0), OpenStreetMap contributors (ODbL), Nigeria Tertiary Institutions dataset (CC0). Data is non-validated; verify before relying on it in an emergency.`,
+  },
+  {
     path: '/how-it-works',
     title: 'How it works | CodeBravo.ng',
     description:
       'See how sign-up review works, how access is checked, how support sessions stay under your control and what happens during an incident.',
     md: () =>
-      `## Getting started\n\nEvery sign-up is reviewed by a person before anything is provisioned.\n\n${prospectMd()}\n\n## Four-gate access model\n\nAccess is granted only when all four gates pass.\n\n${numbered(gateOrder.map((g) => `**${g.label}**: ${g.hint}`))}\n\n## Tenant isolation\n\nEvery record belongs to one organisation. Isolation is enforced in the application and in the database with row-level security.\n\n## Support sessions\n\n${numbered(supportFlow.map((s) => `**${s.label}**: ${s.note}`))}\n\nAccess levels:\n\n${list(supportLevels.map((l) => `${l.code}: ${l.note}`))}`,
+      `## Getting started\n\nEvery sign-up is reviewed by a person before anything is provisioned.\n\n${prospectMd()}\n\n## Your data stays separate\n\nEvery organisation is isolated from every other.\n\n## Support sessions\n\n${numbered(supportFlow.map((s) => `**${s.label}**: ${s.note}`))}\n\nAccess levels:\n\n${list(supportLevels.map((l) => `${l.code}: ${l.note}`))}`,
   },
   {
     path: '/demo',
@@ -125,17 +172,14 @@ export const pages: PageDef[] = [
     path: '/security',
     title: 'Security | CodeBravo.ng',
     description:
-      'Tenant isolation, approved support sessions, audit logging, idempotent writes and a four-gate access model protect your operational data.',
+      'Separate organisations, approved support sessions, audit logging and controlled access to specialist features protect your operational data.',
     md: () =>
       `${list([
-        'Every record is tied to one organisation, enforced in the application and by row-level security in PostgreSQL',
+        'Every organisation is isolated from every other',
         'Platform staff access customer data only through time-limited sessions that the customer approves',
-        'Support actions are audited (endpoint, method, entity, IP address, user agent)',
+        'Support actions are logged with what was done, when and from where',
         'Sign-in through Auth0 with signed tokens',
-        'Four-gate capability checks on gated requests',
-        'Idempotency keys protect against duplicate writes for 24 hours',
-        'Errors carry a code, a message and a request ID',
-        'Background jobs are verified by signature before they run',
+        'No duplicate records after a dropped connection',
       ])}\n\nReport a vulnerability: see ${site.url}/.well-known/security.txt`,
   },
   {

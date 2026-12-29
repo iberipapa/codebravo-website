@@ -1,11 +1,5 @@
-import {
-  prospectFlow,
-  prospectSideStates,
-  supportFlow,
-  supportLevels,
-  orgStatuses,
-} from '@/content/journeys';
 import type { Stage } from '@/content/journeys';
+import { prospectFlow, prospectSideStates, supportFlow, supportLevels } from '@/content/journeys';
 
 /** CSS-only looping highlight across stages. Content is visible without JavaScript. */
 function Stages({ stages, label }: { stages: Stage[]; label: string }) {
@@ -17,10 +11,10 @@ function Stages({ stages, label }: { stages: Stage[]; label: string }) {
             className="stage-item h-full rounded-2xl border border-line bg-surface p-4 text-muted"
             style={{ ['--i' as string]: i }}
           >
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider opacity-80">
-              {s.code}
-            </p>
-            <p className="mt-1 font-bold text-[inherit]">{s.label}</p>
+            <span className="inline-flex size-6 items-center justify-center rounded-full border border-current text-xs font-bold">
+              {i + 1}
+            </span>
+            <p className="mt-2 font-bold text-[inherit]">{s.label}</p>
             <p className="mt-1 text-xs opacity-90">{s.note}</p>
           </div>
         </li>
@@ -39,7 +33,7 @@ export function ProspectJourney() {
             key={s.code}
             className="rounded-xl border border-dashed border-line p-3 text-sm text-muted"
           >
-            <span className="font-mono text-[10px] font-bold">{s.code}</span>
+            <span className="font-semibold text-fg">{s.label}</span>
             <br />
             {s.note}
           </li>
@@ -64,7 +58,7 @@ export function SupportJourney() {
         <ul className="mt-4 grid gap-2 md:grid-cols-3">
           {supportLevels.map((l) => (
             <li key={l.code} className="rounded-xl border border-line p-3 text-sm">
-              <span className="font-mono text-[11px] font-bold text-brand">{l.code}</span>
+              <span className="font-semibold text-brand">{l.code}</span>
               <br />
               <span className="text-muted">{l.note}</span>
             </li>
@@ -72,18 +66,5 @@ export function SupportJourney() {
         </ul>
       </div>
     </div>
-  );
-}
-
-export function OrgLifecycle() {
-  return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      {orgStatuses.map((s) => (
-        <li key={s.code} className="card !p-4">
-          <span className="font-mono text-[11px] font-bold text-brand">{s.code}</span>
-          <p className="mt-1 text-sm text-muted">{s.note}</p>
-        </li>
-      ))}
-    </ul>
   );
 }

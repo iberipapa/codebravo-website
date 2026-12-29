@@ -54,4 +54,10 @@
 - [x] 13. Redesign: Nigerian palette and flag, seed-based animations, richer content, sign-up flow, module pages, integrations page
   - _Requirements: 12, 13_
 
-- [x] 14. Commit and push to `iberipapa/codebravo-website`
+- [x] 14. Open data sync, use cases, coverage explorer, nearby facilities plot, attribution
+  - _Requirements: 14_
+
+- [x] 15. Remove internal-facing content (architecture, API, gate checks, status codes)
+  - _Requirements: 15_
+
+- [x] 16. Commit and push to `iberipapa/codebravo-website`

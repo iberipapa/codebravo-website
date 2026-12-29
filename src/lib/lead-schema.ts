@@ -36,6 +36,7 @@ export const leadSchema = z
       .default(''),
     organisation: text(2, 150, 'Enter your organisation'),
     location: z.enum(states, 'Select your state'),
+    lga: z.string().transform(clean).pipe(z.string().max(80)).optional().default(''),
     sector: z.enum(sectorOptions, 'Select your sector'),
     members: z.enum(memberBands, 'Select your team size'),
     modules: z.array(z.enum(allModules)).max(7).default([]),

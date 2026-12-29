@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "lagos-campus-drill",
+    "place": "University of Lagos, Akoka",
+    "state": "Lagos",
+    "lga": "Lagos Mainland",
+    "lat": 6.5176,
+    "lng": 3.3989,
+    "radiusKm": 8
+  },
+  {
+    "slug": "lekki-flood-rescue",
+    "place": "Lekki Phase 1",
+    "state": "Lagos",
+    "lga": "Eti-Osa",
+    "lat": 6.4478,
+    "lng": 3.4723,
+    "radiusKm": 12
+  },
+  {
+    "slug": "apapa-chemical-spill",
+    "place": "Apapa Wharf",
+    "state": "Lagos",
+    "lga": "Apapa",
+    "lat": 6.4437,
+    "lng": 3.364,
+    "radiusKm": 10
+  },
+  {
+    "slug": "abuja-community-response",
+    "place": "Wuse, Abuja",
+    "state": "FCT",
+    "lga": "Abuja Municipal Area Council",
+    "lat": 9.069,
+    "lng": 7.477,
+    "radiusKm": 10
+  },
+  {
+    "slug": "port-harcourt-industrial",
+    "place": "Trans-Amadi Industrial Layout, Port Harcourt",
+    "state": "Rivers",
+    "lga": "Port Harcourt",
+    "lat": 4.813,
+    "lng": 7.039,
+    "radiusKm": 12
+  },
+  {
+    "slug": "zaria-campus-search",
+    "place": "Ahmadu Bello University, Zaria",
+    "state": "Kaduna",
+    "lga": "Sabon Gari",
+    "lat": 11.152,
+    "lng": 7.654,
+    "radiusKm": 15
+  }
+]

@@ -67,13 +67,8 @@ export const faqs: Faq[] = [
   },
   {
     group: 'Security',
-    q: 'What stops duplicate records when a connection drops?',
-    a: 'Requests that change data can carry an idempotency key. If the same key arrives again within 24 hours, you get the saved response instead of a second record.',
-  },
-  {
-    group: 'Security',
     q: 'Who can open a specialist module?',
-    a: 'Four checks must all pass: the module is present, its feature flag is on, your organisation is entitled, and your user has permission.',
+    a: 'Only users with permission, in organisations whose plan includes the module.',
   },
   {
     group: 'Product',
@@ -98,6 +93,6 @@ export const faqs: Faq[] = [
   {
     group: 'Product',
     q: 'Where is my data hosted?',
-    a: 'In managed PostgreSQL with serverless hosting. Contact us for hosting region details before you sign.',
+    a: 'Contact us for hosting region details before you sign.',
   },
 ];

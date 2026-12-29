@@ -14,7 +14,8 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync:data": "node scripts/sync-data.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

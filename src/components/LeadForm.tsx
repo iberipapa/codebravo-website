@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { site } from '@/content/site';
 import { states } from '@/content/nigeria';
+import lgasByState from '@/data/generated/lgas.json';
 import {
   allModules,
   freeModules,
@@ -46,6 +47,9 @@ const copy: Record<Intent, { submit: string; sending: string; done: string }> = 
 export function LeadForm({ intent }: { intent: Intent }) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [stateSel, setStateSel] = useState('');
+  const lgaList =
+    (lgasByState as Record<string, string[]>)[stateSel.startsWith('FCT') ? 'FCT' : stateSel] ?? [];
   const modules = intent === 'signup' ? freeModules : allModules;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -58,6 +62,7 @@ export function LeadForm({ intent }: { intent: Intent }) {
       phone: String(fd.get('phone') ?? ''),
       organisation: String(fd.get('organisation') ?? ''),
       location: String(fd.get('location') ?? ''),
+      lga: String(fd.get('lga') ?? ''),
       sector: String(fd.get('sector') ?? ''),
       members: String(fd.get('members') ?? ''),
       modules: fd.getAll('modules').map(String),
@@ -185,6 +190,7 @@ export function LeadForm({ intent }: { intent: Intent }) {
             name="location"
             required
             defaultValue=""
+            onChange={(e) => setStateSel(e.target.value)}
             className={field}
             {...a11y('location')}
           >
@@ -239,6 +245,24 @@ export function LeadForm({ intent }: { intent: Intent }) {
           </select>
           {err('members')}
         </div>
+      </div>
+      <div>
+        <label htmlFor="lga" className="font-medium">
+          Local government area <span className="text-muted">(optional)</span>
+        </label>
+        <input
+          id="lga"
+          name="lga"
+          list="lga-options"
+          autoComplete="off"
+          placeholder={stateSel ? 'Start typing' : 'Select a state first'}
+          className={field}
+        />
+        <datalist id="lga-options">
+          {lgaList.map((l) => (
+            <option key={l} value={l} />
+          ))}
+        </datalist>
       </div>
       <fieldset>
         <legend className="font-medium">Modules you need</legend>

@@ -1,27 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { plans } from '@/content/plans';
 import { faqs } from '@/content/faq';
-import { evaluateGates } from '@/lib/gates';
 import { faqLd, softwareLd } from '@/lib/jsonld';
 import { assertSeoLimits, MAX_DESCRIPTION, MAX_TITLE } from '@/lib/metadata';
 import { pageMarkdown, pages } from '@/lib/pages';
 import { leadSchema } from '@/lib/lead-schema';
 import { createRateLimiter } from '@/lib/rate-limit';
-
-describe('evaluateGates', () => {
-  const all = { deployed: true, flagEnabled: true, entitled: true, permitted: true };
-  it('grants only when all four gates pass', () => {
-    expect(evaluateGates(all)).toEqual({ granted: true, firstFailed: null });
-  });
-  it.each(['deployed', 'flagEnabled', 'entitled', 'permitted'] as const)(
-    'denies when %s fails',
-    (k) => {
-      const r = evaluateGates({ ...all, [k]: false });
-      expect(r.granted).toBe(false);
-      expect(r.firstFailed).toBe(k);
-    },
-  );
-});
 
 describe('pages and SEO', () => {
   it('has unique paths and titles within limits', () => {

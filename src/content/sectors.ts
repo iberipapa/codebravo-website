@@ -69,7 +69,7 @@ export const sectors: Sector[] = [
     scenario: {
       title: 'Pump under repair',
       steps: [
-        'Portable Water Pump flagged UNDER_REPAIR',
+        'Portable Water Pump marked as under repair',
         'Repair request opened and assigned',
         'Pump is excluded from available equipment',
         'Repair completed, status returns to serviceable',

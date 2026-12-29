@@ -1,16 +1,15 @@
 import Link from 'next/link';
-import { ArchitectureDiagram } from '@/components/ArchitectureDiagram';
-import { ApiTheater } from '@/components/ApiTheater';
 import { CtaBand, FaqList, ModuleGrid, NigeriaBand, OfferingGrid } from '@/components/Blocks';
 import { BarChart, DonutChart, LineChart } from '@/components/Charts';
 import { DemoTour } from '@/components/DemoTour';
-import { GatePipeline } from '@/components/GatePipeline';
 import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
-import { ProspectJourney } from '@/components/Journeys';
 import { SectionHead } from '@/components/PageShell';
 import { PlanCards } from '@/components/PricingTable';
+import { NearbyMap } from '@/components/NearbyMap';
 import { Ticker } from '@/components/Ticker';
+import { useCases } from '@/content/usecases';
+import { nearbyByScenario, totals } from '@/data';
 import {
   costByResponder,
   equipmentStatus,
@@ -51,6 +50,41 @@ export default function Home() {
           <DemoTour />
         </section>
 
+        <section aria-labelledby="places">
+          <SectionHead
+            eyebrow="Real places"
+            title="Nearest care on screen, before the crews arrive"
+            intro={`Pick a scenario and see the closest hospitals, clinics and diagnostic centres around a real Nigerian location, drawn from ${totals.facilities.toLocaleString('en-NG')} listed facilities.`}
+          />
+          {nearbyByScenario['apapa-chemical-spill'] && (
+            <NearbyMap
+              place="Apapa Wharf, Lagos"
+              items={nearbyByScenario['apapa-chemical-spill'].items}
+              total={nearbyByScenario['apapa-chemical-spill'].totalWithinRadius}
+            />
+          )}
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {useCases.slice(0, 3).map((u) => (
+              <li key={u.slug} className="card card-hover reveal">
+                <p className="eyebrow">{u.stateLabel}</p>
+                <h3 className="mt-2 font-bold">
+                  <Link href={`/use-cases/${u.slug}`} className="after:absolute after:inset-0">
+                    {u.title}
+                  </Link>
+                </h3>
+                <p className="mt-1 text-sm text-muted">{u.summary}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 flex flex-wrap gap-4">
+            <Link href="/use-cases" className="font-semibold text-brand underline">
+              All six use cases
+            </Link>
+            <Link href="/coverage" className="font-semibold text-brand underline">
+              Explore coverage by state
+            </Link>
+          </p>
+        </section>
         <section aria-labelledby="insight">
           <SectionHead
             eyebrow="Insight"
@@ -65,18 +99,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-labelledby="gates">
-          <SectionHead
-            eyebrow="Behind every request"
-            title="See how the platform decides, protects and recovers"
-            intro="Live examples of dashboard responses, background reports, safe retries, tenant isolation and clear errors."
-          />
-          <ApiTheater />
-          <div className="mt-8">
-            <GatePipeline />
-          </div>
-        </section>
-
         <section aria-labelledby="modules">
           <SectionHead
             eyebrow="Specialist modules"
@@ -86,30 +108,8 @@ export default function Home() {
           <ModuleGrid />
         </section>
 
-        <section aria-labelledby="start">
-          <SectionHead
-            eyebrow="Get started"
-            title="Every sign-up is reviewed by a person"
-            intro="Free access is not an instant account. We review each request, confirm what you need, then send a secure invitation."
-          />
-          <ProspectJourney />
-          <p className="mt-5">
-            <Link href="/signup" className="btn btn-primary">
-              Sign up for Free
-            </Link>
-          </p>
-        </section>
-
-        <section aria-labelledby="arch">
-          <SectionHead
-            eyebrow="Built to separate customers"
-            title="A modular platform where every record belongs to one organisation"
-            intro="Core domains, paid specialist modules and shared platform services, with strict boundaries between them."
-          />
-          <div className="grid gap-6 lg:grid-cols-2">
-            <ArchitectureDiagram />
-            <NigeriaBand />
-          </div>
+        <section aria-labelledby="nigeria">
+          <NigeriaBand />
         </section>
 
         <section aria-labelledby="pricing">

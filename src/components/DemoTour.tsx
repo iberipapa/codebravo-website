@@ -42,7 +42,7 @@ const steps = [
   {
     id: 'report',
     title: 'Closed and reported',
-    caption: 'Close the incident and queue a report. Heavy work runs in the background.',
+    caption: 'Close the incident and queue a report. The file is prepared in the background.',
   },
 ] as const;
 
@@ -227,7 +227,7 @@ function Report() {
   return (
     <div className="scene-item card !rounded-xl !bg-bg">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-xs text-muted">POST /reports → 202</span>
+        <span className="font-mono text-xs text-muted">Report requested</span>
         <Chip tone="ok">{incident.ref} CLOSED</Chip>
       </div>
       <p className="mt-2 font-bold">After-action report · cost-trends · XLSX</p>

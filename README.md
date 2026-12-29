@@ -24,6 +24,10 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 Requires Node 22 and pnpm 9.
 
+## Open data
+
+pnpm sync:data refreshes src/data/generated/ from the open Nigeria tertiary institutions dataset (CC0), the N-Health facility directory (GRID3 CC BY 4.0, OpenStreetMap ODbL) and the Nigeria states and LGA service. The generated files are committed, so normal builds need no network. If the states service is down, the script keeps the previous copy or derives LGAs from facility records. Keep the attribution on the use-case and coverage pages.
+
 ## Content
 
 Edit files in `src/content/`. Pages, JSON-LD, `llms.txt` and the `.md` pages read from them, so one change updates all outputs. Plan prices and limits must match the platform seed (`FREE` 10/1/1, `PREMIUM` ₦150,000 per month 100/10/20, `CUSTOM` from ₦2,400,000 per year, unlimited). Page titles must be 60 characters or fewer and descriptions 160 or fewer, or the build fails.

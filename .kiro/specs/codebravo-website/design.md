@@ -144,3 +144,15 @@ codebravo-website/
 ├── next.config.ts, tsconfig.json, biome.json, vitest.config.ts, vercel.json
 └── README.md
 ```
+
+## Open Data Pipeline
+
+`scripts/sync-data.mjs` (run with `pnpm sync:data`) downloads three open sources and writes derived JSON to `src/data/generated/`: `institutions.json` (753 institutions), `facilities.json` (counts per state and the nearest facilities around each scenario centre, computed with the haversine distance), `locations.json` (states, capitals, zones, LGAs), `lgas.json` (small file for the sign-up form) and `meta.json` (sources, licences, status). Scenario centres live in `scripts/scenario-centres.json`. The generated files are committed, so builds do not depend on the network.
+
+The tertiary institutions API is self-hosted only, so the script reads its CC0 CSV files from GitHub. N-Health has no public proximity API, so the script reads its published facility file and does the proximity search itself.
+
+Use cases are defined in `src/content/usecases.ts` and rendered at `/use-cases/[slug]` with a client `NearbyMap` (square-root radial scale, scaled to the 80th percentile distance). `/coverage` renders a per-state explorer.
+
+## Content Scope
+
+Public pages describe outcomes. Technical internals (architecture diagrams, API responses, gate checks, status codes) are not shown.
